@@ -4,6 +4,7 @@ import { COLOR_LIST, HEX, frontsFor, holdText, cap, type ColorName } from '../cu
 import { SOLVED } from '../cube/engine';
 import { StateIsoView } from './CaseDiagram';
 import { Icon } from './Icon';
+import Portal from './Portal';
 import type { Theme } from '../store';
 
 function Swatches({ options, value, onPick, label }: { options: ColorName[]; value: ColorName; onPick: (c: ColorName) => void; label: string }) {
@@ -32,6 +33,7 @@ export default function SettingsDrawer({ onClose }: { onClose: () => void }) {
   };
 
   return (
+    <Portal>
     <div className="scrim" onClick={onClose}>
       <aside className="drawer" onClick={(e) => e.stopPropagation()}>
         <div className="row" style={{ justifyContent: 'space-between' }}>
@@ -78,5 +80,6 @@ export default function SettingsDrawer({ onClose }: { onClose: () => void }) {
         </section>
       </aside>
     </div>
+    </Portal>
   );
 }

@@ -7,6 +7,7 @@ import { Icon } from '../ui/Icon';
 import { algsFor, type LearnStatus } from '../store';
 import { algSolvesCase } from '../cube/caseCheck';
 import { countMoves, parseAlg } from '../cube/engine';
+import Portal from '../ui/Portal';
 import { holdText } from '../cube/colors';
 
 const SETS: Record<AlgSet, AlgCase[]> = { F2L, OLL, PLL };
@@ -147,6 +148,7 @@ function CaseDrawer({ c, onClose }: { c: AlgCase; onClose: () => void }) {
   const remove = (a: string) => setCustomAlgs(c.id, mine.filter((x) => x !== a));
 
   return (
+    <Portal>
     <div className="scrim" onClick={onClose}>
       <aside className="drawer" onClick={(e) => e.stopPropagation()}>
         <div className="row" style={{ justifyContent: 'space-between' }}>
@@ -195,5 +197,6 @@ function CaseDrawer({ c, onClose }: { c: AlgCase; onClose: () => void }) {
         </div>
       </aside>
     </div>
+    </Portal>
   );
 }

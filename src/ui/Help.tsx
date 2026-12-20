@@ -1,5 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Icon } from './Icon';
+import Portal from './Portal';
 
 export type HelpPage = 'play' | 'visualize' | 'library' | 'train' | 'timer';
 
@@ -79,6 +80,7 @@ export function HelpModal({ page, onClose }: { page: HelpPage; onClose: () => vo
     return () => removeEventListener('keydown', k);
   }, [onClose]);
   return (
+    <Portal>
     <div className="scrim center" onClick={onClose}>
       <div className="modal" onClick={(e) => e.stopPropagation()}>
         <div className="row enter" style={{ justifyContent: 'space-between', flexWrap: 'nowrap' }}>
@@ -95,5 +97,6 @@ export function HelpModal({ page, onClose }: { page: HelpPage; onClose: () => vo
         {h.keys && <p className="faint enter" style={{ fontSize: 13, margin: 0 }}>{h.keys}</p>}
       </div>
     </div>
+    </Portal>
   );
 }
