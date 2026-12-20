@@ -208,14 +208,12 @@ label.check { display: inline-flex; align-items: center; gap: 8px; cursor: point
 .group-title:first-child { margin-top: 0; }
 
 /* drawer / modal */
-.scrim { position: fixed; inset: 0; z-index: 50; background: #00000055; display: flex; justify-content: flex-end; animation: fade .15s; }
+.scrim { position: fixed; inset: 0; z-index: 50; background: #00000055; display: flex; justify-content: flex-end; animation: fadeIn .2s ease both; }
 .drawer {
   width: min(480px, 100%); height: 100%; overflow-y: auto; background: var(--bg);
   border-left: 1px solid var(--line); padding: 22px; display: flex; flex-direction: column; gap: 18px;
-  animation: slide .2s ease-out;
+  animation: slideIn .3s cubic-bezier(.2,.8,.2,1) both;
 }
-@keyframes fade { from { opacity: 0; } }
-@keyframes slide { from { transform: translateX(24px); opacity: 0; } }
 
 /* timer */
 .timer-display {
@@ -304,3 +302,40 @@ label.check { display: inline-flex; align-items: center; gap: 8px; cursor: point
 .steps { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 10px; line-height: 1.55; }
 .steps li::marker { color: var(--accent); font-weight: 800; }
 @keyframes pop { from { opacity: 0; transform: translateY(10px) scale(.98); } }
+
+/* ================= animations =================
+   Rule: anything entering fades in; groups entering together
+   fade + slide up with a 0.1s stagger (capped at 12 steps). */
+@keyframes fadeIn { from { opacity: 0; } }
+@keyframes rise { from { opacity: 0; transform: translateY(12px); } }
+@keyframes slideIn { from { opacity: 0; transform: translateX(28px); } }
+
+.page { animation: fadeIn .35s ease both; }
+.enter, .card, .panel, .case-card, .stat, .tool-card, .routine-item, .choice, .toast {
+  animation: rise .45s cubic-bezier(.2,.7,.2,1) both;
+}
+.stagger > *, .page > div > *, .grid-2 > *, .grid-2 > .stack > *, .case-grid > *, .stats > *, .choices > *,
+.tool-grid > *, .routine > *, .drawer > *, .modal > *, .steps > *, .start-steps > *, .movepad > * {
+  animation: rise .45s cubic-bezier(.2,.7,.2,1) both;
+  animation-delay: calc(var(--i, 11) * .1s);
+}
+.stagger > :nth-child(1), .page > div > :nth-child(1), .grid-2 > :nth-child(1), .grid-2 > .stack > :nth-child(1), .case-grid > :nth-child(1), .stats > :nth-child(1), .choices > :nth-child(1), .tool-grid > :nth-child(1), .routine > :nth-child(1), .drawer > :nth-child(1), .modal > :nth-child(1), .steps > :nth-child(1), .start-steps > :nth-child(1), .movepad > :nth-child(1) { --i: 0; }
+.stagger > :nth-child(2), .page > div > :nth-child(2), .grid-2 > :nth-child(2), .grid-2 > .stack > :nth-child(2), .case-grid > :nth-child(2), .stats > :nth-child(2), .choices > :nth-child(2), .tool-grid > :nth-child(2), .routine > :nth-child(2), .drawer > :nth-child(2), .modal > :nth-child(2), .steps > :nth-child(2), .start-steps > :nth-child(2), .movepad > :nth-child(2) { --i: 1; }
+.stagger > :nth-child(3), .page > div > :nth-child(3), .grid-2 > :nth-child(3), .grid-2 > .stack > :nth-child(3), .case-grid > :nth-child(3), .stats > :nth-child(3), .choices > :nth-child(3), .tool-grid > :nth-child(3), .routine > :nth-child(3), .drawer > :nth-child(3), .modal > :nth-child(3), .steps > :nth-child(3), .start-steps > :nth-child(3), .movepad > :nth-child(3) { --i: 2; }
+.stagger > :nth-child(4), .page > div > :nth-child(4), .grid-2 > :nth-child(4), .grid-2 > .stack > :nth-child(4), .case-grid > :nth-child(4), .stats > :nth-child(4), .choices > :nth-child(4), .tool-grid > :nth-child(4), .routine > :nth-child(4), .drawer > :nth-child(4), .modal > :nth-child(4), .steps > :nth-child(4), .start-steps > :nth-child(4), .movepad > :nth-child(4) { --i: 3; }
+.stagger > :nth-child(5), .page > div > :nth-child(5), .grid-2 > :nth-child(5), .grid-2 > .stack > :nth-child(5), .case-grid > :nth-child(5), .stats > :nth-child(5), .choices > :nth-child(5), .tool-grid > :nth-child(5), .routine > :nth-child(5), .drawer > :nth-child(5), .modal > :nth-child(5), .steps > :nth-child(5), .start-steps > :nth-child(5), .movepad > :nth-child(5) { --i: 4; }
+.stagger > :nth-child(6), .page > div > :nth-child(6), .grid-2 > :nth-child(6), .grid-2 > .stack > :nth-child(6), .case-grid > :nth-child(6), .stats > :nth-child(6), .choices > :nth-child(6), .tool-grid > :nth-child(6), .routine > :nth-child(6), .drawer > :nth-child(6), .modal > :nth-child(6), .steps > :nth-child(6), .start-steps > :nth-child(6), .movepad > :nth-child(6) { --i: 5; }
+.stagger > :nth-child(7), .page > div > :nth-child(7), .grid-2 > :nth-child(7), .grid-2 > .stack > :nth-child(7), .case-grid > :nth-child(7), .stats > :nth-child(7), .choices > :nth-child(7), .tool-grid > :nth-child(7), .routine > :nth-child(7), .drawer > :nth-child(7), .modal > :nth-child(7), .steps > :nth-child(7), .start-steps > :nth-child(7), .movepad > :nth-child(7) { --i: 6; }
+.stagger > :nth-child(8), .page > div > :nth-child(8), .grid-2 > :nth-child(8), .grid-2 > .stack > :nth-child(8), .case-grid > :nth-child(8), .stats > :nth-child(8), .choices > :nth-child(8), .tool-grid > :nth-child(8), .routine > :nth-child(8), .drawer > :nth-child(8), .modal > :nth-child(8), .steps > :nth-child(8), .start-steps > :nth-child(8), .movepad > :nth-child(8) { --i: 7; }
+.stagger > :nth-child(9), .page > div > :nth-child(9), .grid-2 > :nth-child(9), .grid-2 > .stack > :nth-child(9), .case-grid > :nth-child(9), .stats > :nth-child(9), .choices > :nth-child(9), .tool-grid > :nth-child(9), .routine > :nth-child(9), .drawer > :nth-child(9), .modal > :nth-child(9), .steps > :nth-child(9), .start-steps > :nth-child(9), .movepad > :nth-child(9) { --i: 8; }
+.stagger > :nth-child(10), .page > div > :nth-child(10), .grid-2 > :nth-child(10), .grid-2 > .stack > :nth-child(10), .case-grid > :nth-child(10), .stats > :nth-child(10), .choices > :nth-child(10), .tool-grid > :nth-child(10), .routine > :nth-child(10), .drawer > :nth-child(10), .modal > :nth-child(10), .steps > :nth-child(10), .start-steps > :nth-child(10), .movepad > :nth-child(10) { --i: 9; }
+.stagger > :nth-child(11), .page > div > :nth-child(11), .grid-2 > :nth-child(11), .grid-2 > .stack > :nth-child(11), .case-grid > :nth-child(11), .stats > :nth-child(11), .choices > :nth-child(11), .tool-grid > :nth-child(11), .routine > :nth-child(11), .drawer > :nth-child(11), .modal > :nth-child(11), .steps > :nth-child(11), .start-steps > :nth-child(11), .movepad > :nth-child(11) { --i: 10; }
+.stagger > :nth-child(12), .page > div > :nth-child(12), .grid-2 > :nth-child(12), .grid-2 > .stack > :nth-child(12), .case-grid > :nth-child(12), .stats > :nth-child(12), .choices > :nth-child(12), .tool-grid > :nth-child(12), .routine > :nth-child(12), .drawer > :nth-child(12), .modal > :nth-child(12), .steps > :nth-child(12), .start-steps > :nth-child(12), .movepad > :nth-child(12) { --i: 11; }
+/* single small things just fade */
+.chip, .moves > span, .solve-row, .scramble-text, .alg, .diagram, .timer-display { animation: fadeIn .3s ease both; }
+.solve-row { animation: rise .35s cubic-bezier(.2,.7,.2,1) both; }
+.moves > span { animation-duration: .2s; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}

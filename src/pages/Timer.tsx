@@ -180,7 +180,7 @@ export default function Timer() {
       <div className="stack" style={{ gap: 18 }}>
         <div className="card" style={{ opacity: running ? 0.1 : 1, transition: 'opacity .2s' }}>
           <div className="row" style={{ justifyContent: 'space-between', flexWrap: 'nowrap', alignItems: 'flex-start' }}>
-            <div className="scramble-text" style={{ flex: 1 }}>{scramble || '…'}</div>
+            <div key={scramble} className="scramble-text" style={{ flex: 1 }}>{scramble || '…'}</div>
             <button className="btn ghost icon sm" onClick={next} title="New scramble"><Icon name="shuffle" /></button>
           </div>
           {!ready && <p className="faint" style={{ textAlign: 'center', fontSize: 12, margin: '6px 0 0' }}>Random-move scramble while the solver warms up (random-state scrambles take over in a few seconds).</p>}

@@ -180,7 +180,7 @@ function CaseTrainer({ initialSet }: { initialSet?: AlgSet }) {
                 <h3>Scramble</h3>
                 <label className="check" style={{ fontSize: 13 }}><input type="checkbox" checked={peek} onChange={(e) => setPeek(e.target.checked)} />Show case first</label>
               </div>
-              <div className="scramble-text" style={{ marginTop: 10 }}>{loading || !current ? (ready ? '…' : 'Warming up the solver (first time takes ~10s)…') : current.scramble}</div>
+              <div key={current?.scramble ?? String(loading)} className="scramble-text" style={{ marginTop: 10 }}>{loading || !current ? (ready ? '…' : 'Warming up the solver (first time takes ~10s)…') : current.scramble}</div>
               <p className="faint" style={{ textAlign: 'center', fontSize: 13, margin: '8px 0 0' }}>Start from solved. {holdText(scheme)}.</p>
               {peek && current && !loading && <div style={{ width: 120, margin: '12px auto 0' }}><CaseDiagram c={current.c} scheme={scheme} /></div>}
             </div>
@@ -194,7 +194,7 @@ function CaseTrainer({ initialSet }: { initialSet?: AlgSet }) {
           </div>
           <div className="stack">
             {last ? (
-              <div className="card row" style={{ flexWrap: 'nowrap', gap: 16, alignItems: 'center' }}>
+              <div key={last.c.id + last.time} className="card row" style={{ flexWrap: 'nowrap', gap: 16, alignItems: 'center' }}>
                 <div style={{ width: 96, flexShrink: 0 }}><CaseDiagram c={last.c} scheme={scheme} /></div>
                 <div style={{ minWidth: 0 }}>
                   <div className="faint" style={{ fontSize: 12, fontWeight: 800 }}>LAST CASE · {formatTime(last.time)}</div>
@@ -284,7 +284,7 @@ function RecogTrainer() {
       ) : q && (
         <div className="grid-2">
           <div className="card stack" style={{ alignItems: 'center', padding: 28 }}>
-            <div style={{ width: 'min(260px, 70vw)' }}><CaseDiagram c={q.c} scheme={scheme} auf={q.pre} post={q.post} /></div>
+            <div key={q.c.id + q.pre + q.post + q.t0} className="enter" style={{ width: 'min(260px, 70vw)' }}><CaseDiagram c={q.c} scheme={scheme} auf={q.pre} post={q.post} /></div>
           </div>
           <div className="stack">
             {set !== 'F2L' && (
@@ -377,7 +377,7 @@ function CrossTrainer() {
               <label className="check" style={{ fontSize: 13 }}><input type="checkbox" checked={neutral} onChange={(e) => setNeutral(e.target.checked)} />All colours</label>
             </div>
           </div>
-          <div className="scramble-text" style={{ marginTop: 10 }}>{scramble || '…'}</div>
+          <div key={scramble} className="scramble-text" style={{ marginTop: 10 }}>{scramble || '…'}</div>
         </div>
         <div className="stage">
           <Cube3D ref={cube} scheme={scheme} speed={Math.max(settings.speed, 220)} />

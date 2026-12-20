@@ -191,7 +191,7 @@ export default function Playground() {
           {scramble && (
             <div className="card">
               <h3>Scramble</h3>
-              <div className="alg" style={{ marginTop: 8, fontSize: 16, lineHeight: 1.5 }}>{scramble}</div>
+              <div key={scramble} className="alg" style={{ marginTop: 8, fontSize: 16, lineHeight: 1.5 }}>{scramble}</div>
               <p className="faint" style={{ margin: '8px 0 0', fontSize: 13 }}>{holdText(scheme)}. The timer starts on your first move.</p>
             </div>
           )}
@@ -209,7 +209,7 @@ export default function Playground() {
             <button className="btn" onClick={autoSolve} disabled={!!busy}><Icon name="wand" />Solve it</button>
             <button className="btn ghost" onClick={() => doMoves(parseAlg('z2'))} title="Flip (z2)"><Icon name="flip" />z2</button>
           </div>
-          {(hint || busy) && <div className="card alg" style={{ fontSize: 15 }}>{busy || hint}</div>}
+          {(hint || busy) && <div key={busy || hint} className="card alg" style={{ fontSize: 15 }}>{busy || hint}</div>}
 
           <div className="panel hide-mobile">
             <div className="row" style={{ justifyContent: 'space-between' }}>
