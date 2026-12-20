@@ -52,7 +52,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .topbar {
   position: sticky; top: 0; z-index: 20;
   display: flex; align-items: center; gap: 24px;
-  height: 60px; padding: 0 24px;
+  height: calc(60px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) max(24px, env(safe-area-inset-right)) 0 max(24px, env(safe-area-inset-left));
   background: color-mix(in srgb, var(--bg) 88%, transparent);
   backdrop-filter: blur(12px);
   border-bottom: 1px solid var(--line);
@@ -74,7 +74,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 main { flex: 1; width: 100%; max-width: 1200px; margin: 0 auto; padding: 28px 24px 48px; }
 
 @media (max-width: 760px) {
-  .topbar { padding: 0 16px; height: 54px; }
+  .topbar { padding: env(safe-area-inset-top) 16px 0; height: calc(54px + env(safe-area-inset-top)); }
   .topbar .nav { display: none; }
   main { padding: 18px 16px calc(88px + env(safe-area-inset-bottom)); }
   .tabbar {
