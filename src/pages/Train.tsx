@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { HelpButton } from '../ui/Help';
 import { useApp } from '../App';
 import { F2L, OLL, PLL, type AlgCase, type AlgSet } from '../cube/algs';
 import { CaseDiagram, NetView } from '../ui/CaseDiagram';
@@ -65,7 +66,7 @@ export default function Train({ param }: { param: string }) {
     <div>
       <div className="page-head">
         <div>
-          <h1>Train</h1>
+          <div className="row" style={{ gap: 4 }}><h1>Train</h1><HelpButton page="train" /></div>
           <p>{mode === 'cases' ? 'Timed case drills on your physical cube.' : mode === 'recog' ? 'Name the case as fast as you can. No cube needed.' : 'Plan the optimal cross during inspection.'}</p>
         </div>
         <div className="seg">

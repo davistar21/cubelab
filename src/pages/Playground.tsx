@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { HelpButton } from '../ui/Help';
 import Cube3D, { type Cube3DHandle } from '../ui/Cube3D';
 import MovePad from '../ui/MovePad';
 import { Icon } from '../ui/Icon';
@@ -153,7 +154,7 @@ export default function Playground() {
     <div>
       <div className="page-head">
         <div>
-          <h1>Playground</h1>
+          <div className="row" style={{ gap: 4 }}><h1>Playground</h1><HelpButton page="play" /></div>
           <p>Turn the cube with your keyboard<span className="only-mobile"> or the move pad</span>. Drag to look around.</p>
         </div>
         <div className="row">

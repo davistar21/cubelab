@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { HelpButton } from '../ui/Help';
 import { useApp } from '../App';
 import { EO_2LOOK, F2L, OLL, PLL, CASE_BY_ID, type AlgCase, type AlgSet } from '../cube/algs';
 import { CaseDiagram } from '../ui/CaseDiagram';
@@ -56,7 +57,7 @@ export default function Library({ param }: { param: string }) {
     <div>
       <div className="page-head">
         <div>
-          <h1>Algorithms</h1>
+          <div className="row" style={{ gap: 4 }}><h1>Algorithms</h1><HelpButton page="library" /></div>
           <p>CFOP cases, shown held {holdText(scheme).toLowerCase()}. Click a status to mark progress.</p>
         </div>
         <div className="seg">

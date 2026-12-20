@@ -2,6 +2,7 @@ import { createContext, useContext, useEffect, useMemo, useState, type ReactNode
 import { schemeFor, type Scheme } from './cube/colors';
 import { DEFAULT_SETTINGS, useStored, type Settings, type LearnStatus } from './store';
 import { Icon, type IconName } from './ui/Icon';
+import Home from './pages/Home';
 import Playground from './pages/Playground';
 import Visualizer from './pages/Visualizer';
 import Library from './pages/Library';
@@ -25,6 +26,7 @@ const AppCtx = createContext<Ctx>(null!);
 export const useApp = () => useContext(AppCtx);
 
 const ROUTES: { path: string; label: string; icon: IconName }[] = [
+  { path: 'home', label: 'Home', icon: 'home' },
   { path: 'play', label: 'Playground', icon: 'cube' },
   { path: 'visualize', label: 'Visualizer', icon: 'play' },
   { path: 'library', label: 'Algorithms', icon: 'book' },
@@ -33,7 +35,7 @@ const ROUTES: { path: string; label: string; icon: IconName }[] = [
 ];
 
 function useRoute(): [string, string, (r: string) => void] {
-  const read = () => (location.hash.replace(/^#\/?/, '') || 'play');
+  const read = () => (location.hash.replace(/^#\/?/, '') || 'home');
   const [route, setRoute] = useState(read);
   useEffect(() => {
     const on = () => setRoute(read());
@@ -92,20 +94,21 @@ export default function App() {
     case 'library': content = <Library param={param} />; break;
     case 'timer': content = <Timer />; break;
     case 'train': content = <Train param={param} />; break;
-    default: content = <Playground />;
+    case 'play': content = <Playground />; break;
+    default: content = <Home onSettings={() => setShowSettings(true)} />;
   }
 
   return (
     <AppCtx.Provider value={ctx}>
       <div className="app">
         <header className="topbar">
-          <a className="brand" href="#/play" style={{ color: 'inherit', textDecoration: 'none' }}>
+          <a className="brand" href="#/home" style={{ color: 'inherit', textDecoration: 'none' }}>
             <span className="brand-mark">{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</span>
             cubelab
           </a>
           <nav className="nav">
             {ROUTES.map((r) => (
-              <a key={r.path} href={`#/${r.path}`} className={page === r.path || (r.path === 'play' && !ROUTES.some((x) => x.path === page)) ? 'active' : ''}>
+              <a key={r.path} href={`#/${r.path}`} className={page === r.path || (r.path === 'home' && !ROUTES.some((x) => x.path === page)) ? 'active' : ''}>
                 <Icon name={r.icon} />{r.label}
               </a>
             ))}
@@ -118,11 +121,11 @@ export default function App() {
             <Icon name="gear" />
           </button>
         </header>
-        <main>{content}</main>
+        <main key={page} className="page">{content}</main>
         <nav className="tabbar">
           {ROUTES.map((r) => (
-            <a key={r.path} href={`#/${r.path}`} className={page === r.path || (r.path === 'play' && !ROUTES.some((x) => x.path === page)) ? 'active' : ''}>
-              <Icon name={r.icon} />{r.label === 'Algorithms' ? 'Algs' : r.label === 'Playground' ? 'Play' : r.label === 'Visualizer' ? 'Visualize' : r.label}
+            <a key={r.path} href={`#/${r.path}`} className={page === r.path || (r.path === 'home' && !ROUTES.some((x) => x.path === page)) ? 'active' : ''}>
+              <Icon name={r.icon} />{r.label === 'Algorithms' ? 'Algs' : r.label === 'Playground' ? 'Play' : r.label === 'Visualizer' ? 'Watch' : r.label}
             </a>
           ))}
         </nav>

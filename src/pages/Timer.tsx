@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { HelpButton } from '../ui/Help';
 import { useApp } from '../App';
 import { useStored, type Solve } from '../store';
 import { averageOf, effective, formatTime, meanOf } from '../ui/format';
@@ -167,7 +168,7 @@ export default function Timer() {
     <div>
       <div className="page-head" style={{ opacity: running || inspecting ? 0.15 : 1, transition: 'opacity .2s' }}>
         <div>
-          <h1>Timer</h1>
+          <div className="row" style={{ gap: 4 }}><h1>Timer</h1><HelpButton page="timer" /></div>
           <p>Hold <span className="kbd">Space</span> (or press and hold the timer) and release to start.</p>
         </div>
         <div className="row">

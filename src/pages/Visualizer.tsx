@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { HelpButton } from '../ui/Help';
 import Cube3D, { type Cube3DHandle } from '../ui/Cube3D';
 import { Icon } from '../ui/Icon';
 import { useApp } from '../App';
@@ -113,7 +114,7 @@ export default function Visualizer({ param }: { param: string }) {
     <div>
       <div className="page-head">
         <div>
-          <h1>Visualizer</h1>
+          <div className="row" style={{ gap: 4 }}><h1>Visualizer</h1><HelpButton page="visualize" /></div>
           <p>Type any algorithm, or pick a case, and watch it move by move.</p>
         </div>
       </div>
