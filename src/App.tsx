@@ -66,6 +66,7 @@ export default function App() {
   const [customAlgs, setCustomMap] = useStored<Record<string, string[]>>('customAlgs', {});
   const [page, param, go] = useRoute();
   const [showSettings, setShowSettings] = useState(false);
+  useEffect(() => { setShowSettings(false); window.scrollTo(0, 0); }, [page]);
   const s = { ...DEFAULT_SETTINGS, ...settings };
   useThemeEffect(s.theme);
   const scheme = useMemo(() => schemeFor(s.up, s.front), [s.up, s.front]);
