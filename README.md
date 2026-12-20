@@ -8,6 +8,8 @@ npm run dev        # http://localhost:5173
 npm run validate   # checks every algorithm, the cross solver and the engine
 ```
 
+New here? Read the [how-to guide](GUIDE.md).
+
 ## Pages
 - **Home**: what each tool is for, your progress, and a suggested 30-minute session. Every page also has a **?** button with a short how-to.
 - **Playground**: 3D cube with cstimer-style keys (move pad on phones), undo/redo, random-state scramble, virtual solve timer with TPS, optimal white cross, auto-solve.
@@ -24,4 +26,5 @@ Open **Settings** (gear icon) to choose which colour is on top and which is in f
 - `src/cube/algs.ts`: case data. `scripts/validate.ts` proves every algorithm is valid and every case is distinct.
 - `src/cube/cross.ts`: optimal cross via a full distance table (instant).
 - `src/cube/solver*.ts`: Kociemba two-phase solver (cubejs) in a web worker, used for random-state and case scrambles.
+- `scripts/make-icons.py`: regenerates the app icons in `public/`.
 - `src/ui/Cube3D.tsx`: three.js cube with a move-animation queue.
