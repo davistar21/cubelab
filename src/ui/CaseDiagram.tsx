@@ -83,6 +83,11 @@ export const CaseDiagram = memo(function CaseDiagram({ c, scheme, auf = '', post
   return c.set === 'F2L' ? <IsoView facelets={facelets} mask={mask} scheme={scheme} /> : <TopView facelets={facelets} mask={mask} scheme={scheme} />;
 });
 
+/** Isometric view (U, F, R) of an arbitrary state. */
+export function StateIsoView({ facelets, scheme }: { facelets: string; scheme: Scheme }) {
+  return <IsoView facelets={facelets} mask={new Array(54).fill(false)} scheme={scheme} />;
+}
+
 /** Top view of an arbitrary state (used for scramble previews). */
 export function StateTopView({ facelets, scheme }: { facelets: string; scheme: Scheme }) {
   return <TopView facelets={facelets} mask={new Array(54).fill(false)} scheme={scheme} />;

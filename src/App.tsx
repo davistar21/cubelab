@@ -8,6 +8,7 @@ import Library from './pages/Library';
 import Timer from './pages/Timer';
 import Train from './pages/Train';
 import { initSolver } from './cube/solver';
+import SettingsDrawer from './ui/SettingsDrawer';
 
 // ---------- global app context ----------
 interface Ctx {
@@ -62,6 +63,7 @@ export default function App() {
   const [status, setStatusMap] = useStored<Record<string, LearnStatus>>('status', {});
   const [customAlgs, setCustomMap] = useStored<Record<string, string[]>>('customAlgs', {});
   const [page, param, go] = useRoute();
+  const [showSettings, setShowSettings] = useState(false);
   const s = { ...DEFAULT_SETTINGS, ...settings };
   useThemeEffect(s.theme);
   const scheme = useMemo(() => schemeFor(s.up, s.front), [s.up, s.front]);
@@ -112,6 +114,9 @@ export default function App() {
           <button className="btn ghost icon" onClick={cycleTheme} title={`Theme: ${s.theme}`} aria-label="Toggle theme">
             <Icon name={s.theme === 'dark' ? 'moon' : s.theme === 'light' ? 'sun' : 'auto'} />
           </button>
+          <button className="btn ghost icon" onClick={() => setShowSettings(true)} title="Settings" aria-label="Settings">
+            <Icon name="gear" />
+          </button>
         </header>
         <main>{content}</main>
         <nav className="tabbar">
@@ -121,6 +126,7 @@ export default function App() {
             </a>
           ))}
         </nav>
+        {showSettings && <SettingsDrawer onClose={() => setShowSettings(false)} />}
       </div>
     </AppCtx.Provider>
   );
