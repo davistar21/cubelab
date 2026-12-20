@@ -89,7 +89,7 @@ export function useHoldTimer(opts: { inspection: boolean; splits: number; onDone
 }
 
 export default function Timer() {
-  const { settings, setSettings } = useApp();
+  const { settings, setSettings, scheme } = useApp();
   const [solves, setSolves] = useStored<Solve[]>('solves', []);
   const [scramble, setScramble] = useState('');
   const [last, setLast] = useState<Solve | null>(null);
@@ -237,7 +237,7 @@ export default function Timer() {
             {last && (
               <div className="card">
                 <h3>Last scramble</h3>
-                <div style={{ maxWidth: 260, marginTop: 10 }}><NetView facelets={applyAlg(SOLVED, last.scramble)} top="white" /></div>
+                <div style={{ maxWidth: 260, marginTop: 10 }}><NetView facelets={applyAlg(SOLVED, last.scramble)} scheme={scheme} /></div>
               </div>
             )}
           </div>

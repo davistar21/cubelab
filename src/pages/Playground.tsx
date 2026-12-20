@@ -11,11 +11,12 @@ import { randomStateScramble, solveState } from '../cube/solver';
 import { solveCross } from '../cube/cross';
 import type { Face } from '../cube/engine';
 import { formatTime } from '../ui/format';
+import { cap, holdText } from '../cube/colors';
 
 type Phase = 'free' | 'scrambled' | 'solving' | 'done';
 
 export default function Playground() {
-  const { settings } = useApp();
+  const { settings, scheme } = useApp();
   const cube = useRef<Cube3DHandle>(null);
   const state = useRef(SOLVED); // logical state after all queued moves
   const [history, setHistory] = useState<Move[]>([]);
@@ -123,10 +124,10 @@ export default function Playground() {
   }, [doMoves]);
 
   const crossHint = useCallback(() => {
-    // white cross on the bottom: in the WCA scheme white = U face
-    const r = solveCross(state.current, 'U' as Face, 1);
-    setHint(r.length === 0 ? 'White cross is already solved.' : `${r.rotation ? r.rotation + '  ' : ''}${r.solutions[0]}  ·  ${r.length} moves (optimal)`);
-  }, []);
+    // cross on the bottom face of the current hold
+    const r = solveCross(state.current, 'D' as Face, 1);
+    setHint(r.length === 0 ? `${cap(scheme.names.D)} cross is already solved.` : `${r.rotation ? r.rotation + '  ' : ''}${r.solutions[0]}  ·  ${r.length} moves (optimal)`);
+  }, [scheme]);
 
   // keyboard
   useEffect(() => {
@@ -164,7 +165,7 @@ export default function Playground() {
       <div className="grid-2">
         <div className="stack">
           <div className="stage">
-            <Cube3D ref={cube} topColor="white" speed={settings.speed} />
+            <Cube3D ref={cube} scheme={scheme} speed={settings.speed} />
             <div className="stage-overlay">
               <div className="row">
                 {(phase === 'solving' || phase === 'done') && (
@@ -190,7 +191,7 @@ export default function Playground() {
             <div className="card">
               <h3>Scramble</h3>
               <div className="alg" style={{ marginTop: 8, fontSize: 16, lineHeight: 1.5 }}>{scramble}</div>
-              <p className="faint" style={{ margin: '8px 0 0', fontSize: 13 }}>White on top, green in front. The timer starts on your first move.</p>
+              <p className="faint" style={{ margin: '8px 0 0', fontSize: 13 }}>{holdText(scheme)}. The timer starts on your first move.</p>
             </div>
           )}
           <div className="card">
@@ -203,7 +204,7 @@ export default function Playground() {
             </div>
           </div>
           <div className="row">
-            <button className="btn" onClick={crossHint}><Icon name="eye" />Optimal white cross</button>
+            <button className="btn" onClick={crossHint}><Icon name="eye" />Optimal {scheme.names.D} cross</button>
             <button className="btn" onClick={autoSolve} disabled={!!busy}><Icon name="wand" />Solve it</button>
             <button className="btn ghost" onClick={() => doMoves(parseAlg('z2'))} title="Flip (z2)"><Icon name="flip" />z2</button>
           </div>

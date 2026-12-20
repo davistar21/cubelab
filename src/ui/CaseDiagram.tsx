@@ -1,6 +1,6 @@
 import { memo, useMemo } from 'react';
 import { STICKERS, invertAlg, normalizeTracked, trackAlg, trackedToFacelets } from '../cube/engine';
-import { schemeColors, type TopColor } from '../cube/colors';
+import type { Scheme } from '../cube/colors';
 import type { AlgCase } from '../cube/algs';
 
 export type DiagramKind = 'oll' | 'pll' | 'f2l';
@@ -36,8 +36,8 @@ const TOP_LAYOUT: { idx: number; x: number; y: number; w: number; h: number }[] 
 })();
 const TOP_SIZE = 3 + 2 * (0.32 + 0.08);
 
-function TopView({ facelets, mask, top }: { facelets: string; mask: boolean[]; top: TopColor }) {
-  const cols = schemeColors(top);
+function TopView({ facelets, mask, scheme }: { facelets: string; mask: boolean[]; scheme: Scheme }) {
+  const cols = scheme;
   const pad = 0.05;
   return (
     <svg viewBox={`-0.05 -0.05 ${TOP_SIZE + 0.1} ${TOP_SIZE + 0.1}`} className="diagram">
@@ -66,8 +66,8 @@ const ISO_POLYS = STICKERS.map((s, i) => {
   return { i, points: pts.map((p) => p.map((v) => v.toFixed(3)).join(',')).join(' ') };
 }).filter(Boolean) as { i: number; points: string }[];
 
-function IsoView({ facelets, mask, top }: { facelets: string; mask: boolean[]; top: TopColor }) {
-  const cols = schemeColors(top);
+function IsoView({ facelets, mask, scheme }: { facelets: string; mask: boolean[]; scheme: Scheme }) {
+  const cols = scheme;
   return (
     <svg viewBox="-2.75 -3.1 5.5 6.2" className="diagram">
       {ISO_POLYS.map(({ i, points }) => (
@@ -78,19 +78,19 @@ function IsoView({ facelets, mask, top }: { facelets: string; mask: boolean[]; t
   );
 }
 
-export const CaseDiagram = memo(function CaseDiagram({ c, top, auf = '', post = '' }: { c: AlgCase; top: TopColor; auf?: string; post?: string }) {
+export const CaseDiagram = memo(function CaseDiagram({ c, scheme, auf = '', post = '' }: { c: AlgCase; scheme: Scheme; auf?: string; post?: string }) {
   const { facelets, mask } = useMemo(() => caseView(c, auf, post), [c, auf, post]);
-  return c.set === 'F2L' ? <IsoView facelets={facelets} mask={mask} top={top} /> : <TopView facelets={facelets} mask={mask} top={top} />;
+  return c.set === 'F2L' ? <IsoView facelets={facelets} mask={mask} scheme={scheme} /> : <TopView facelets={facelets} mask={mask} scheme={scheme} />;
 });
 
 /** Top view of an arbitrary state (used for scramble previews). */
-export function StateTopView({ facelets, top }: { facelets: string; top: TopColor }) {
-  return <TopView facelets={facelets} mask={new Array(54).fill(false)} top={top} />;
+export function StateTopView({ facelets, scheme }: { facelets: string; scheme: Scheme }) {
+  return <TopView facelets={facelets} mask={new Array(54).fill(false)} scheme={scheme} />;
 }
 
 /** Flat net of an arbitrary state (scramble preview). */
-export function NetView({ facelets, top }: { facelets: string; top: TopColor }) {
-  const cols = schemeColors(top);
+export function NetView({ facelets, scheme }: { facelets: string; scheme: Scheme }) {
+  const cols = scheme;
   // net positions: U(1,0) L(0,1) F(1,1) R(2,1) B(3,1) D(1,2)
   const facePos: Record<string, [number, number]> = { U: [1, 0], L: [0, 1], F: [1, 1], R: [2, 1], B: [3, 1], D: [1, 2] };
   const order = ['U', 'R', 'F', 'D', 'L', 'B'];

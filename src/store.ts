@@ -33,6 +33,8 @@ export type LearnStatus = 'new' | 'learning' | 'learned';
 
 export interface Settings {
   theme: Theme;
+  up: 'white' | 'yellow' | 'green' | 'blue' | 'red' | 'orange';
+  front: 'white' | 'yellow' | 'green' | 'blue' | 'red' | 'orange';
   speed: number; // ms per quarter turn
   inspection: boolean;
   splits: boolean;
@@ -40,6 +42,8 @@ export interface Settings {
 
 export const DEFAULT_SETTINGS: Settings = {
   theme: 'system',
+  up: 'white',
+  front: 'red',
   speed: 160,
   inspection: true,
   splits: false,

@@ -1,7 +1,7 @@
 import { forwardRef, useEffect, useImperativeHandle, useRef } from 'react';
 import * as THREE from 'three';
 import { MOVE_DEFS, STICKERS, applyMove, SOLVED, type Move } from '../cube/engine';
-import { schemeColors, type TopColor } from '../cube/colors';
+import type { Scheme } from '../cube/colors';
 
 export interface Cube3DHandle {
   /** queue moves to animate */
@@ -16,7 +16,7 @@ export interface Cube3DHandle {
 
 interface Props {
   initialState?: string;
-  topColor: TopColor;
+  scheme: Scheme;
   speed?: number; // ms per quarter turn
   mask?: (boolean | undefined)[]; // true = greyed sticker (54)
   onState?: (state: string, lastMove?: Move) => void;
@@ -43,13 +43,13 @@ function roundedRect(size: number, r: number) {
 }
 
 const Cube3D = forwardRef<Cube3DHandle, Props>(function Cube3D(
-  { initialState = SOLVED, topColor, speed = 160, mask, onState, onIdle, className },
+  { initialState = SOLVED, scheme, speed = 160, mask, onState, onIdle, className },
   ref,
 ) {
   const hostRef = useRef<HTMLDivElement>(null);
   const api = useRef<Cube3DHandle | null>(null);
-  const cfg = useRef({ topColor, speed, mask, onState, onIdle });
-  cfg.current = { topColor, speed, mask, onState, onIdle };
+  const cfg = useRef({ scheme, speed, mask, onState, onIdle });
+  cfg.current = { scheme, speed, mask, onState, onIdle };
   const repaintRef = useRef<() => void>(() => {});
 
   useEffect(() => {
@@ -96,9 +96,9 @@ const Cube3D = forwardRef<Cube3DHandle, Props>(function Cube3D(
 
     let state = initialState;
     const paint = () => {
-      const cols = schemeColors(cfg.current.topColor);
+      const cols = cfg.current.scheme;
       const m = cfg.current.mask;
-      for (let i = 0; i < 54; i++) stickerMats[i].color.set(m?.[i] ? cols.mask : cols[state[i] as keyof typeof cols]);
+      for (let i = 0; i < 54; i++) stickerMats[i].color.set(m?.[i] ? cols.mask : cols[state[i] as 'U']);
     };
     repaintRef.current = () => { paint(); render(); };
 
@@ -237,7 +237,7 @@ const Cube3D = forwardRef<Cube3DHandle, Props>(function Cube3D(
   }, []);
 
   // repaint on colour / mask changes
-  useEffect(() => { repaintRef.current(); }, [topColor, mask]);
+  useEffect(() => { repaintRef.current(); }, [scheme, mask]);
 
   useImperativeHandle(ref, () => ({
     play: (m) => api.current?.play(m),

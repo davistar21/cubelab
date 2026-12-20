@@ -6,19 +6,17 @@ import { SOLVED, applyAlg, applyMoves, invertMoves, moveToString, parseAlg, coun
 import { ALL_CASES, CASE_BY_ID } from '../cube/algs';
 import { algsFor } from '../store';
 import { isTyping } from '../cube/keymap';
-import type { TopColor } from '../cube/colors';
 
 type Mode = 'case' | 'solved';
 
 export default function Visualizer({ param }: { param: string }) {
-  const { settings, setSettings, customAlgs } = useApp();
+  const { settings, setSettings, customAlgs, scheme } = useApp();
   const cube = useRef<Cube3DHandle>(null);
 
   const initialCase = CASE_BY_ID.get(param);
   const [alg, setAlg] = useState(() => (initialCase ? algsFor(initialCase, customAlgs)[0] : param.startsWith('alg=') ? param.slice(4) : "R U R' U' R' F R2 U' R' U' R U R' F'"));
   const [setup, setSetup] = useState('');
   const [mode, setMode] = useState<Mode>(initialCase || !param ? 'case' : 'solved');
-  const [top, setTop] = useState<TopColor>('yellow');
   const [caseId, setCaseId] = useState(initialCase?.id ?? (param ? '' : 'PLL-T'));
   const [index, setIndex] = useState(0);
   const [playing, setPlaying] = useState(false);
@@ -118,16 +116,12 @@ export default function Visualizer({ param }: { param: string }) {
           <h1>Visualizer</h1>
           <p>Type any algorithm, or pick a case, and watch it move by move.</p>
         </div>
-        <div className="seg">
-          <button className={top === 'yellow' ? 'on' : ''} onClick={() => setTop('yellow')}>Yellow top</button>
-          <button className={top === 'white' ? 'on' : ''} onClick={() => setTop('white')}>White top</button>
-        </div>
       </div>
 
       <div className="grid-2">
         <div className="stack">
           <div className="stage">
-            <Cube3D ref={cube} topColor={top} speed={settings.speed} onState={onState} initialState={start} />
+            <Cube3D ref={cube} scheme={scheme} speed={settings.speed} onState={onState} initialState={start} />
           </div>
           <div className="card stack" style={{ gap: 14 }}>
             <div className="row" style={{ justifyContent: 'center', gap: 6 }}>

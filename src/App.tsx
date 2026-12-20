@@ -1,4 +1,5 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, useMemo, useState, type ReactNode } from 'react';
+import { schemeFor, type Scheme } from './cube/colors';
 import { DEFAULT_SETTINGS, useStored, type Settings, type LearnStatus } from './store';
 import { Icon, type IconName } from './ui/Icon';
 import Playground from './pages/Playground';
@@ -11,6 +12,7 @@ import { initSolver } from './cube/solver';
 // ---------- global app context ----------
 interface Ctx {
   settings: Settings;
+  scheme: Scheme;
   setSettings: (p: Partial<Settings>) => void;
   status: Record<string, LearnStatus>;
   setStatus: (id: string, s: LearnStatus) => void;
@@ -62,10 +64,12 @@ export default function App() {
   const [page, param, go] = useRoute();
   const s = { ...DEFAULT_SETTINGS, ...settings };
   useThemeEffect(s.theme);
+  const scheme = useMemo(() => schemeFor(s.up, s.front), [s.up, s.front]);
   useEffect(() => { initSolver(); }, []);
 
   const ctx: Ctx = {
     settings: s,
+    scheme,
     setSettings: (p) => setSettingsRaw((prev) => ({ ...prev, ...p })),
     status,
     setStatus: (id, st) => setStatusMap((prev) => ({ ...prev, [id]: st })),

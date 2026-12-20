@@ -11,7 +11,7 @@ import { formatTime, meanOf } from '../ui/format';
 import { useHoldTimer } from './Timer';
 import { isTyping } from '../cube/keymap';
 import Cube3D, { type Cube3DHandle } from '../ui/Cube3D';
-import { COLOR_NAMES } from '../cube/colors';
+import { cap, holdText } from '../cube/colors';
 
 const SETS: Record<AlgSet, AlgCase[]> = { F2L, OLL, PLL };
 const AUF = ['', 'U', 'U2', "U'"];
@@ -99,7 +99,7 @@ function PoolPicker({ set, setSet, pool, setPool, count }: { set: AlgSet; setSet
 
 // ---------------- case trainer ----------------
 function CaseTrainer({ initialSet }: { initialSet?: AlgSet }) {
-  const { status, customAlgs, go } = useApp();
+  const { status, customAlgs, go, scheme } = useApp();
   const [set, setSet] = useStored<AlgSet>('train.set', 'PLL');
   const [pool, setPool] = useStored<Pool>('train.pool', 'all');
   const [stats, setStats] = useStored<Record<string, CaseStat>>('caseStats', {});
@@ -180,8 +180,8 @@ function CaseTrainer({ initialSet }: { initialSet?: AlgSet }) {
                 <label className="check" style={{ fontSize: 13 }}><input type="checkbox" checked={peek} onChange={(e) => setPeek(e.target.checked)} />Show case first</label>
               </div>
               <div className="scramble-text" style={{ marginTop: 10 }}>{loading || !current ? (ready ? '…' : 'Warming up the solver (first time takes ~10s)…') : current.scramble}</div>
-              <p className="faint" style={{ textAlign: 'center', fontSize: 13, margin: '8px 0 0' }}>Start from solved. Yellow on top, green in front.</p>
-              {peek && current && !loading && <div style={{ width: 120, margin: '12px auto 0' }}><CaseDiagram c={current.c} top="yellow" /></div>}
+              <p className="faint" style={{ textAlign: 'center', fontSize: 13, margin: '8px 0 0' }}>Start from solved. {holdText(scheme)}.</p>
+              {peek && current && !loading && <div style={{ width: 120, margin: '12px auto 0' }}><CaseDiagram c={current.c} scheme={scheme} /></div>}
             </div>
             <div className="timer-zone"
               onPointerDown={(e) => { e.preventDefault(); timer.down(); }}
@@ -194,7 +194,7 @@ function CaseTrainer({ initialSet }: { initialSet?: AlgSet }) {
           <div className="stack">
             {last ? (
               <div className="card row" style={{ flexWrap: 'nowrap', gap: 16, alignItems: 'center' }}>
-                <div style={{ width: 96, flexShrink: 0 }}><CaseDiagram c={last.c} top="yellow" /></div>
+                <div style={{ width: 96, flexShrink: 0 }}><CaseDiagram c={last.c} scheme={scheme} /></div>
                 <div style={{ minWidth: 0 }}>
                   <div className="faint" style={{ fontSize: 12, fontWeight: 800 }}>LAST CASE · {formatTime(last.time)}</div>
                   <h2>{last.c.set === 'PLL' ? `${last.c.name} perm` : `${last.c.set} ${last.c.name}`}</h2>
@@ -213,7 +213,7 @@ function CaseTrainer({ initialSet }: { initialSet?: AlgSet }) {
               <div className="solve-list" style={{ marginTop: 8, maxHeight: 360 }}>
                 {ranked.map(({ c, avg, n }) => (
                   <div key={c.id} className="solve-row" style={{ gridTemplateColumns: '44px 1fr auto' }}>
-                    <div style={{ width: 36 }}><CaseDiagram c={c} top="yellow" /></div>
+                    <div style={{ width: 36 }}><CaseDiagram c={c} scheme={scheme} /></div>
                     <span style={{ fontWeight: 800 }}>{c.set === 'PLL' ? c.name : `${c.set} ${c.name}`}<span className="faint" style={{ fontWeight: 600, fontSize: 12 }}> · {n}×</span></span>
                     <span className="t">{avg == null ? '–' : formatTime(avg)}</span>
                   </div>
@@ -229,7 +229,7 @@ function CaseTrainer({ initialSet }: { initialSet?: AlgSet }) {
 
 // ---------------- recognition trainer ----------------
 function RecogTrainer() {
-  const { status, customAlgs } = useApp();
+  const { status, customAlgs, scheme } = useApp();
   const [set, setSet] = useStored<AlgSet>('recog.set', 'PLL');
   const [pool, setPool] = useStored<Pool>('recog.pool', 'all');
   const [answerBy, setAnswerBy] = useStored<'name' | 'alg'>('recog.by', 'name');
@@ -283,7 +283,7 @@ function RecogTrainer() {
       ) : q && (
         <div className="grid-2">
           <div className="card stack" style={{ alignItems: 'center', padding: 28 }}>
-            <div style={{ width: 'min(260px, 70vw)' }}><CaseDiagram c={q.c} top="yellow" auf={q.pre} post={q.post} /></div>
+            <div style={{ width: 'min(260px, 70vw)' }}><CaseDiagram c={q.c} scheme={scheme} auf={q.pre} post={q.post} /></div>
           </div>
           <div className="stack">
             {set !== 'F2L' && (
@@ -318,7 +318,7 @@ function RecogTrainer() {
 
 // ---------------- cross trainer ----------------
 function CrossTrainer() {
-  const { settings } = useApp();
+  const { settings, scheme } = useApp();
   const cube = useRef<Cube3DHandle>(null);
   const [scramble, setScramble] = useState('');
   const [revealed, setRevealed] = useState(false);
@@ -347,7 +347,7 @@ function CrossTrainer() {
   const state = useMemo(() => applyAlg(SOLVED, scramble), [scramble]);
   const results = useMemo(() => {
     if (!scramble) return [];
-    const faces: Face[] = neutral ? ['U', 'D', 'F', 'B', 'R', 'L'] : ['U'];
+    const faces: Face[] = neutral ? ['D', 'U', 'F', 'B', 'R', 'L'] : ['D'];
     return faces.map((f) => ({ f, ...solveCross(state, f, 3) })).sort((a, b) => a.length - b.length);
   }, [state, scramble, neutral]);
 
@@ -370,7 +370,7 @@ function CrossTrainer() {
       <div className="stack">
         <div className="card">
           <div className="row" style={{ justifyContent: 'space-between' }}>
-            <h3>Scramble · white top, green front</h3>
+            <h3>Scramble · {holdText(scheme).toLowerCase()}</h3>
             <div className="row">
               <label className="check" style={{ fontSize: 13 }}><input type="checkbox" checked={inspect} onChange={(e) => setInspect(e.target.checked)} />15s</label>
               <label className="check" style={{ fontSize: 13 }}><input type="checkbox" checked={neutral} onChange={(e) => setNeutral(e.target.checked)} />All colours</label>
@@ -379,7 +379,7 @@ function CrossTrainer() {
           <div className="scramble-text" style={{ marginTop: 10 }}>{scramble || '…'}</div>
         </div>
         <div className="stage">
-          <Cube3D ref={cube} topColor="white" speed={Math.max(settings.speed, 220)} />
+          <Cube3D ref={cube} scheme={scheme} speed={Math.max(settings.speed, 220)} />
           <div className="stage-overlay">
             {!revealed && inspect ? <span className="chip accent" style={{ height: 30, fontSize: 15, padding: '0 14px' }}>{left}s</span> : <span />}
           </div>
@@ -388,8 +388,8 @@ function CrossTrainer() {
       <div className="stack">
         {!revealed ? (
           <div className="card stack" style={{ alignItems: 'flex-start' }}>
-            <p style={{ margin: 0 }}>Plan your cross{neutral ? ' (any colour)' : ' (white, on the bottom)'}, then reveal the optimal solution.</p>
-            <div style={{ width: 220 }}><NetView facelets={state} top="white" /></div>
+            <p style={{ margin: 0 }}>Plan your cross{neutral ? ' (any colour)' : ` (${scheme.names.D}, on the bottom)`}, then reveal the optimal solution.</p>
+            <div style={{ width: 220 }}><NetView facelets={state} scheme={scheme} /></div>
             <button className="btn primary" onClick={() => setRevealed(true)}><Icon name="eye" />Reveal <span className="kbd" style={{ marginLeft: 4, color: 'var(--fg)' }}>Space</span></button>
           </div>
         ) : (
@@ -397,10 +397,10 @@ function CrossTrainer() {
             {results.map((r) => (
               <div key={r.f} className="card stack" style={{ gap: 8 }}>
                 <div className="row" style={{ justifyContent: 'space-between' }}>
-                  <h2 style={{ textTransform: 'capitalize' }}>{COLOR_NAMES.white[r.f]} cross</h2>
+                  <h2>{cap(scheme.names[r.f])} cross</h2>
                   <span className="chip accent">{r.length} moves</span>
                 </div>
-                <span className="faint" style={{ fontSize: 13, fontWeight: 700 }}>Hold: {r.rotation || 'as scrambled'}{r.f === 'U' ? ' (white bottom, green front)' : ''}</span>
+                <span className="faint" style={{ fontSize: 13, fontWeight: 700 }}>Rotate first: {r.rotation || 'none'}</span>
                 {r.length === 0 ? <span className="muted">Already solved.</span> : r.solutions.map((sol) => (
                   <div key={sol} className="row" style={{ justifyContent: 'space-between', flexWrap: 'nowrap' }}>
                     <span className="alg" style={{ fontSize: 17 }}>{sol}</span>

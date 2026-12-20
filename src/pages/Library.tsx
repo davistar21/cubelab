@@ -6,6 +6,7 @@ import { Icon } from '../ui/Icon';
 import { algsFor, type LearnStatus } from '../store';
 import { algSolvesCase } from '../cube/caseCheck';
 import { countMoves, parseAlg } from '../cube/engine';
+import { holdText } from '../cube/colors';
 
 const SETS: Record<AlgSet, AlgCase[]> = { F2L, OLL, PLL };
 type Filter = 'all' | 'new' | 'learning' | 'learned' | '2look';
@@ -24,7 +25,7 @@ export function StatusChip({ id }: { id: string }) {
 }
 
 export default function Library({ param }: { param: string }) {
-  const { status, customAlgs, go } = useApp();
+  const { status, customAlgs, go, scheme } = useApp();
   const initialSet = (['F2L', 'OLL', 'PLL'] as AlgSet[]).find((s) => param.startsWith(s)) ?? 'PLL';
   const [set, setSet] = useState<AlgSet>(initialSet);
   const [filter, setFilter] = useState<Filter>('all');
@@ -56,7 +57,7 @@ export default function Library({ param }: { param: string }) {
       <div className="page-head">
         <div>
           <h1>Algorithms</h1>
-          <p>CFOP cases, viewed with yellow on top and green in front. Click a status to mark progress.</p>
+          <p>CFOP cases, shown held {holdText(scheme).toLowerCase()}. Click a status to mark progress.</p>
         </div>
         <div className="seg">
           {(['F2L', 'OLL', 'PLL'] as AlgSet[]).map((s) => (
@@ -105,7 +106,7 @@ export default function Library({ param }: { param: string }) {
             {list.map((c) => (
               <button key={c.id} className="case-card" onClick={() => setOpen(c)}>
                 <StatusChip id={c.id} />
-                <CaseDiagram c={c} top="yellow" />
+                <CaseDiagram c={c} scheme={scheme} />
                 <div className="name">{c.set === 'PLL' ? `${c.name} perm` : `${c.set} ${c.name}`}</div>
                 <div className="alg">{algsFor(c, customAlgs)[0]}</div>
               </button>
@@ -121,7 +122,7 @@ export default function Library({ param }: { param: string }) {
 }
 
 function CaseDrawer({ c, onClose }: { c: AlgCase; onClose: () => void }) {
-  const { status, setStatus, customAlgs, setCustomAlgs, go } = useApp();
+  const { status, setStatus, customAlgs, setCustomAlgs, go, scheme } = useApp();
   const [draft, setDraft] = useState('');
   const [err, setErr] = useState('');
   const algs = algsFor(c, customAlgs);
@@ -154,7 +155,7 @@ function CaseDrawer({ c, onClose }: { c: AlgCase; onClose: () => void }) {
           </div>
           <button className="btn ghost icon" onClick={onClose} aria-label="Close"><Icon name="x" /></button>
         </div>
-        <div style={{ width: 200, margin: '0 auto' }}><CaseDiagram c={c} top="yellow" /></div>
+        <div style={{ width: 200, margin: '0 auto' }}><CaseDiagram c={c} scheme={scheme} /></div>
         <div className="seg" style={{ alignSelf: 'center' }}>
           {(['new', 'learning', 'learned'] as LearnStatus[]).map((s) => (
             <button key={s} className={st === s ? 'on' : ''} onClick={() => setStatus(c.id, s)}>{LABEL[s]}</button>
