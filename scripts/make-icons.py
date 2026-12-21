@@ -43,13 +43,13 @@ def draw(size, scale_frac, bg=BG):
     return img.resize((size, size), Image.LANCZOS)
 
 def svg():
-    k, cx, cy = 4.25, 16, 16
-    tr = lambda p: f"{cx + p[0] * k:.2f},{cy + p[1] * k:.2f}"
-    parts = [f'<rect width="32" height="32" rx="7" fill="#0a0a0b"/>',
-             f'<polygon points="{" ".join(tr((x * 1.03, y * 1.03)) for x, y in hexagon())}" fill="#18181a"/>']
-    hexc = {U: '#f6f6f2', F: '#e8222b', R: '#1f5fff'}
-    for col, quad in faces():
-        parts.append(f'<polygon points="{" ".join(tr(p) for p in quad)}" fill="{hexc[col]}"/>')
+    """Browser-tab favicon: the 2D 3x3 grid logo from the top bar (top-right square in the accent)."""
+    parts = ['<rect width="32" height="32" rx="7" fill="#0a0a0b"/>']
+    cell, gap, o = 5.6, 1.6, 6.0
+    for r in range(3):
+        for c in range(3):
+            fill = '#7b8cff' if (r, c) == (0, 2) else '#f4f4f5'
+            parts.append(f'<rect x="{o + c * (cell + gap):.1f}" y="{o + r * (cell + gap):.1f}" width="{cell}" height="{cell}" rx="1.4" fill="{fill}"/>')
     return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">' + ''.join(parts) + '</svg>\n'
 
 if __name__ == '__main__':
