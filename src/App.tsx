@@ -104,7 +104,7 @@ export default function App() {
       <div className="app">
         <header className="topbar">
           <a className="brand" href="#/home" style={{ color: 'inherit', textDecoration: 'none' }}>
-            <img className="brand-logo" src="/favicon.svg" alt="" width={26} height={26} />
+            <span className="brand-mark">{Array.from({ length: 9 }, (_, i) => <i key={i} />)}</span>
             cubelab
           </a>
           <nav className="nav">

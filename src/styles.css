@@ -346,6 +346,3 @@ label.check { display: inline-flex; align-items: center; gap: 8px; cursor: point
 .callout { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--radius); background: var(--accent-soft); margin-bottom: 22px; font-size: 14px; line-height: 1.5; }
 .callout svg { flex-shrink: 0; color: var(--accent); margin-top: 2px; }
 .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 99px; vertical-align: -1px; margin: 0 4px 0 2px; }
-
-/* top-bar logo: same isometric cube as the app icon */
-.brand-logo { width: 26px; height: 26px; border-radius: 7px; display: block; }
