@@ -162,3 +162,28 @@ export const EO_2LOOK: AlgCase[] = [
 
 export const ALL_CASES: AlgCase[] = [...F2L, ...OLL, ...PLL];
 export const CASE_BY_ID = new Map(ALL_CASES.map((c) => [c.id, c]));
+
+/** What each PLL does. Letters are just names (several match the arrow shape); a/b are the two variants. */
+export const PLL_NOTES: Record<string, string> = {
+  Ua: 'Three edges cycle. Ua and Ub cycle them in opposite directions.',
+  Ub: 'Three edges cycle, the opposite direction to Ua.',
+  H: 'Both pairs of opposite edges swap. The arrows make an H (a plus sign).',
+  Z: 'Two pairs of neighbouring edges swap. The arrows zig-zag like a Z.',
+  Aa: 'Three corners cycle; edges stay. Aa and Ab cycle in opposite directions.',
+  Ab: 'Three corners cycle, the opposite direction to Aa.',
+  E: 'All four corners move: two pairs swap. Edges stay.',
+  T: 'Two neighbouring corners swap, and the left and right edges swap. The arrows make a T.',
+  F: 'Two neighbouring corners swap, plus an edge swap.',
+  Ja: 'Two neighbouring corners and two neighbouring edges swap, leaving a solved bar.',
+  Jb: 'Two neighbouring corners and two neighbouring edges swap (the other J).',
+  Ra: 'Two neighbouring corners swap, plus an edge swap (Ra and Rb are mirrors).',
+  Rb: 'Two neighbouring corners swap, plus an edge swap (the other R).',
+  Ga: 'Three corners and three edges cycle. There are four G perms: a, b, c, d.',
+  Gb: 'Three corners and three edges cycle.',
+  Gc: 'Three corners and three edges cycle.',
+  Gd: 'Three corners and three edges cycle.',
+  V: 'Two diagonal corners swap, plus an edge swap.',
+  Y: 'Two diagonal corners swap, plus an edge swap.',
+  Na: 'Two diagonal corners swap and two opposite edges swap. Na and Nb are mirrors.',
+  Nb: 'Two diagonal corners swap and two opposite edges swap (the other N).',
+};

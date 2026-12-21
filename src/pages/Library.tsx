@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { HelpButton } from '../ui/Help';
 import { useApp } from '../App';
-import { EO_2LOOK, F2L, OLL, PLL, CASE_BY_ID, type AlgCase, type AlgSet } from '../cube/algs';
+import { EO_2LOOK, F2L, OLL, PLL, CASE_BY_ID, PLL_NOTES, type AlgCase, type AlgSet } from '../cube/algs';
 import { CaseDiagram } from '../ui/CaseDiagram';
 import { Icon } from '../ui/Icon';
 import { algsFor, type LearnStatus } from '../store';
@@ -86,6 +86,18 @@ export default function Library({ param }: { param: string }) {
         </div>
       </div>
 
+      {set === 'PLL' && (
+        <div className="callout enter">
+          <Icon name="help" size={18} />
+          <span>
+            Arrows show where each piece goes: <span className="legend-dot" style={{ background: '#1d4ed8' }} />corners,
+            <span className="legend-dot" style={{ background: '#be123c' }} />edges. A double-headed arrow means the two pieces swap.
+            The letters are just names (U, H, Z, T and others match the arrow shape), and <b>a/b</b> are the two versions
+            of the same idea, usually mirrors or opposite directions. Ruwix writes these as 1 and 2.
+          </span>
+        </div>
+      )}
+
       {filter === '2look' && set === 'OLL' && (
         <>
           <div className="group-title"><h2>Edge orientation</h2><span className="faint">step 1 of 2-look OLL</span></div>
@@ -155,6 +167,7 @@ function CaseDrawer({ c, onClose }: { c: AlgCase; onClose: () => void }) {
           <div>
             <div className="faint" style={{ fontWeight: 800, fontSize: 13 }}>{c.set} · {c.group}</div>
             <h1>{c.set === 'PLL' ? `${c.name} perm` : `${c.set} ${c.name}`}</h1>
+            {c.set === 'PLL' && PLL_NOTES[c.name] && <p className="name-note" style={{ margin: '4px 0 0' }}>{PLL_NOTES[c.name]}</p>}
           </div>
           <button className="btn ghost icon" onClick={onClose} aria-label="Close"><Icon name="x" /></button>
         </div>
