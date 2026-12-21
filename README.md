@@ -6,6 +6,7 @@ A personal Rubik's cube playground for CFOP practice. It runs entirely in the br
 npm install
 npm run dev        # http://localhost:5173
 npm run validate   # checks every algorithm, the cross solver and the engine
+npm run deploy     # builds and uploads to Cloudflare Pages (https://cubelab-1rq.pages.dev)
 ```
 
 New here? Read the [how-to guide](GUIDE.md).
