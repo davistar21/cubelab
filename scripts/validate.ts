@@ -88,4 +88,9 @@ for (const c of PLL) for (const alg of c.algs) {
   pllKeys.set(best, c.name);
 }
 console.log('PLL distinct cases:', new Set(pllKeys.values()).size, '(expect 21)');
+// ---------- hold ----------
+// Every library alg must end with the U centre back on top, or case setups come out wrong.
+import { ALL_CASES } from '../src/cube/algs.ts';
+for (const c of ALL_CASES) for (const alg of c.algs) if (applyAlg(SOLVED, alg)[4] !== 'U') fail(`${c.id} ends with the cube tipped over (add the closing x/z): ${alg}`);
+
 console.log(bad ? `${bad} problems` : 'ALL GOOD');
