@@ -284,7 +284,7 @@ function RecogTrainer() {
       ) : q && (
         <div className="grid-2">
           <div className="card stack" style={{ alignItems: 'center', padding: 28 }}>
-            <div key={q.c.id + q.pre + q.post + q.t0} className="enter" style={{ width: 'min(260px, 70vw)' }}><CaseDiagram c={q.c} scheme={scheme} auf={q.pre} post={q.post} /></div>
+            <div key={q.c.id + q.pre + q.post + q.t0} className="enter" style={{ width: 'min(260px, 70vw)' }}><CaseDiagram c={q.c} scheme={scheme} auf={q.pre} post={q.post} stickersOnly /></div>
           </div>
           <div className="stack">
             {set !== 'F2L' && (

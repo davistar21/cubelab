@@ -21,6 +21,50 @@ export function caseView(c: AlgCase, auf = '', post = ''): { facelets: string; m
   return { facelets, mask };
 }
 
+export interface Arrow { from: number; to: number; both: boolean; corner: boolean }
+
+/** Score a permutation drawing: fewer moving pieces first, then avoid 4-cycles (G perms read as 3+3). */
+function drawScore(moves: Map<number, number>): number {
+  let longest = 0;
+  const seen = new Set<number>();
+  for (const start of moves.keys()) {
+    if (seen.has(start)) continue;
+    let n = 0, p = start;
+    while (!seen.has(p) && moves.has(p)) { seen.add(p); p = moves.get(p)!; n++; }
+    longest = Math.max(longest, n);
+  }
+  return moves.size * 10 + (longest > 3 ? 5 : 0);
+}
+
+/**
+ * PLL movement arrows: for each top-layer piece, an arrow to the square it belongs on.
+ * Many algorithms have a U turn built in, so we try the four angles of the case and keep
+ * the one where the fewest pieces move (the "pure" permutation a human sees).
+ * Returns the arrows plus the pre-turn (`auf`) the diagram must be drawn with.
+ * A 2-cycle becomes one double-headed arrow. Positions are U-face sticker indices (0..8).
+ */
+export function pllArrows(c: AlgCase): { arrows: Arrow[]; auf: string } {
+  const inv = invertAlg(c.algs[0]);
+  let best: { moves: Map<number, number>; auf: string } | null = null;
+  for (const auf of ['', 'U', 'U2', "U'"]) {
+    // the case drawn with this pre-turn; each piece's arrow points at its home square
+    const t = normalizeTracked(trackAlg(`${auf} ${inv}`));
+    const moves = new Map<number, number>();
+    for (let p = 0; p < 9; p++) if (p !== 4 && t[p] < 9 && t[p] !== p) moves.set(p, t[p]);
+    if (!best || drawScore(moves) < drawScore(best.moves)) best = { moves, auf };
+  }
+  const out: Arrow[] = [];
+  const done = new Set<number>();
+  for (const [from, to] of best!.moves) {
+    if (done.has(from)) continue;
+    const both = best!.moves.get(to) === from;
+    if (both) done.add(to);
+    done.add(from);
+    out.push({ from, to, both, corner: from % 2 === 0 });
+  }
+  return { arrows: out, auf: best!.auf };
+}
+
 const TOP_LAYOUT: { idx: number; x: number; y: number; w: number; h: number }[] = (() => {
   const out: { idx: number; x: number; y: number; w: number; h: number }[] = [];
   const S = 1, strip = 0.32, g = 0.08, o = strip + g;
@@ -36,7 +80,37 @@ const TOP_LAYOUT: { idx: number; x: number; y: number; w: number; h: number }[] 
 })();
 const TOP_SIZE = 3 + 2 * (0.32 + 0.08);
 
-function TopView({ facelets, mask, scheme }: { facelets: string; mask: boolean[]; scheme: Scheme }) {
+const ARROW_COLORS = { corner: '#1d4ed8', edge: '#be123c' };
+const cellCenter = (i: number): [number, number] => {
+  const o = 0.4;
+  return [o + (i % 3) + 0.5, o + Math.floor(i / 3) + 0.5];
+};
+
+function ArrowLayer({ arrows }: { arrows: Arrow[] }) {
+  const head = 0.16, trim = 0.2;
+  return (
+    <g className="pll-arrows" strokeLinecap="round" strokeLinejoin="round">
+      {arrows.map((a, k) => {
+        const [x1, y1] = cellCenter(a.from), [x2, y2] = cellCenter(a.to);
+        const len = Math.hypot(x2 - x1, y2 - y1), ux = (x2 - x1) / len, uy = (y2 - y1) / len;
+        const sx = x1 + ux * (a.both ? trim : trim * 0.6), sy = y1 + uy * (a.both ? trim : trim * 0.6);
+        const ex = x2 - ux * trim, ey = y2 - uy * trim;
+        const color = a.corner ? ARROW_COLORS.corner : ARROW_COLORS.edge;
+        const tip = (tx: number, ty: number, dx: number, dy: number) =>
+          `${tx},${ty} ${tx - dx * head - dy * head * 0.75},${ty - dy * head + dx * head * 0.75} ${tx - dx * head + dy * head * 0.75},${ty - dy * head - dx * head * 0.75}`;
+        return (
+          <g key={k} style={{ ['--i' as string]: k }} className="pll-arrow">
+            <line x1={sx} y1={sy} x2={ex - ux * head * 0.6} y2={ey - uy * head * 0.6} stroke={color} strokeWidth={0.09} />
+            <polygon points={tip(ex, ey, ux, uy)} fill={color} />
+            {a.both ? <polygon points={tip(sx, sy, -ux, -uy)} fill={color} /> : <circle cx={sx} cy={sy} r={0.08} fill={color} />}
+          </g>
+        );
+      })}
+    </g>
+  );
+}
+
+function TopView({ facelets, mask, scheme, arrows }: { facelets: string; mask: boolean[]; scheme: Scheme; arrows?: Arrow[] }) {
   const cols = scheme;
   const pad = 0.05;
   return (
@@ -45,6 +119,7 @@ function TopView({ facelets, mask, scheme }: { facelets: string; mask: boolean[]
         <rect key={idx} x={x + pad} y={y + pad} width={w - 2 * pad} height={h - 2 * pad} rx={0.1}
           fill={mask[idx] ? 'var(--sticker-off)' : cols[facelets[idx] as 'U']} />
       ))}
+      {arrows && <ArrowLayer arrows={arrows} />}
     </svg>
   );
 }
@@ -78,9 +153,15 @@ function IsoView({ facelets, mask, scheme }: { facelets: string; mask: boolean[]
   );
 }
 
-export const CaseDiagram = memo(function CaseDiagram({ c, scheme, auf = '', post = '' }: { c: AlgCase; scheme: Scheme; auf?: string; post?: string }) {
-  const { facelets, mask } = useMemo(() => caseView(c, auf, post), [c, auf, post]);
-  return c.set === 'F2L' ? <IsoView facelets={facelets} mask={mask} scheme={scheme} /> : <TopView facelets={facelets} mask={mask} scheme={scheme} />;
+/**
+ * A case diagram. PLL cases show movement arrows unless `stickersOnly` is set
+ * (the recognition trainer hides them, since arrows give the answer away).
+ */
+export const CaseDiagram = memo(function CaseDiagram({ c, scheme, auf = '', post = '', stickersOnly = false }: { c: AlgCase; scheme: Scheme; auf?: string; post?: string; stickersOnly?: boolean }) {
+  const pll = useMemo(() => (c.set === 'PLL' && !stickersOnly && !auf && !post ? pllArrows(c) : null), [c, stickersOnly, auf, post]);
+  const { facelets, mask } = useMemo(() => caseView(c, pll ? pll.auf : auf, post), [c, pll, auf, post]);
+  const arrows = pll?.arrows;
+  return c.set === 'F2L' ? <IsoView facelets={facelets} mask={mask} scheme={scheme} /> : <TopView facelets={facelets} mask={mask} scheme={scheme} arrows={arrows} />;
 });
 
 /** Isometric view (U, F, R) of an arbitrary state. */
