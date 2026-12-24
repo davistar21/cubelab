@@ -146,10 +146,10 @@ export const PLL: AlgCase[] = [
   pll('Jb', 'Adjacent swap', ["R U R' F' R U R' U' R' F R2 U' R' U'", "R U R' F' R U R' U' R' F R2 U' R'"]),
   pll('Ra', 'Adjacent swap', ["L U2 L' U2 L F' L' U' L U L F L2 U", "R U' R' U' R U R D R' U' R D' R' U2 R'"]),
   pll('Rb', 'Adjacent swap', ["R' U2 R U2 R' F R U R' U' R' F' R2 U'", "R2 F R U R U' R' F' R U2 R' U2 R"]),
-  pll('Ga', 'G perms', ["R2 u R' U R' U' R u' R2 y' R' U R", "R2 U R' U R' U' R U' R2 U' D R' U R D'"]),
-  pll('Gb', 'G perms', ["R' U' R y R2 u R' U R U' R u' R2", "R' U' R U D' R2 U R' U R U' R U' R2 D"]),
-  pll('Gc', 'G perms', ["R2 u' R U' R U R' u R2 y R U' R'", "R2 U' R U' R U R' U R2 U D' R U' R' D"]),
-  pll('Gd', 'G perms', ["R U R' y' R2 u' R U' R' U R' u R2", "R U R' U' D R2 U' R U' R' U R' U R2 D'"]),
+  pll('Ga', 'Corners and edges cycle', ["R2 u R' U R' U' R u' R2 y' R' U R", "R2 U R' U R' U' R U' R2 U' D R' U R D'"]),
+  pll('Gb', 'Corners and edges cycle', ["R' U' R y R2 u R' U R U' R u' R2", "R' U' R U D' R2 U R' U R U' R U' R2 D"]),
+  pll('Gc', 'Corners and edges cycle', ["R2 u' R U' R U R' u R2 y R U' R'", "R2 U' R U' R U R' U R2 U D' R U' R' D"]),
+  pll('Gd', 'Corners and edges cycle', ["R U R' y' R2 u' R U' R' U R' u R2", "R U R' U' D R2 U' R U' R' U R' U R2 D'"]),
   pll('V', 'Diagonal swap', ["R' U R' d' R' F' R2 U' R' U R' F R F", "R' U R' U' y R' F' R2 U' R' U R' F R F"]),
   pll('Y', 'Diagonal swap', ["F R U' R' U' R U R' F' R U R' U' R' F R F'"], true),
   pll('Na', 'Diagonal swap', ["L U' R U2 L' U R' L U' R U2 L' U R' U", "R U R' U R U R' F' R U R' U' R' F R2 U' R' U2 R U' R'"]),
@@ -165,28 +165,3 @@ export const EO_2LOOK: AlgCase[] = [
 
 export const ALL_CASES: AlgCase[] = [...F2L, ...OLL, ...PLL];
 export const CASE_BY_ID = new Map(ALL_CASES.map((c) => [c.id, c]));
-
-/** What each PLL does. Letters are just names (several match the arrow shape); a/b are the two variants. */
-export const PLL_NOTES: Record<string, string> = {
-  Ua: 'Three edges cycle. Ua and Ub cycle them in opposite directions. Ruwix calls this U 2.',
-  Ub: 'Three edges cycle, the opposite direction to Ua. Ruwix calls this U 1.',
-  H: 'Both pairs of opposite edges swap. The arrows make an H (a plus sign).',
-  Z: 'Two pairs of neighbouring edges swap. The arrows zig-zag like a Z.',
-  Aa: 'Three corners cycle; edges stay. Aa and Ab cycle in opposite directions. Ruwix calls this A 1.',
-  Ab: 'Three corners cycle, the opposite direction to Aa. Ruwix calls this A 2.',
-  E: 'All four corners move: two pairs swap. Edges stay.',
-  T: 'Two neighbouring corners swap, and the left and right edges swap. The arrows make a T.',
-  F: 'Two neighbouring corners swap, plus an edge swap.',
-  Ja: 'Two neighbouring corners and two neighbouring edges swap, leaving a solved bar. Ruwix calls this J 1.',
-  Jb: 'Two neighbouring corners and two neighbouring edges swap (the other J). Ruwix calls this J 2.',
-  Ra: 'Two neighbouring corners swap, plus an edge swap (Ra and Rb are mirrors). Ruwix calls this R 1.',
-  Rb: 'Two neighbouring corners swap, plus an edge swap (the other R). Ruwix calls this R 2.',
-  Ga: 'Three corners and three edges cycle. There are four G perms: a, b, c, d. Ruwix calls this G 1.',
-  Gb: 'Three corners and three edges cycle. Ruwix calls this G 2.',
-  Gc: 'Three corners and three edges cycle. Ruwix calls this G 3.',
-  Gd: 'Three corners and three edges cycle. Ruwix calls this G 4.',
-  V: 'Two diagonal corners swap, plus an edge swap.',
-  Y: 'Two diagonal corners swap, plus an edge swap.',
-  Na: 'Two diagonal corners swap and two opposite edges swap. Na and Nb are mirrors. Ruwix calls this N 1.',
-  Nb: 'Two diagonal corners swap and two opposite edges swap (the other N). Ruwix calls this N 2.',
-};

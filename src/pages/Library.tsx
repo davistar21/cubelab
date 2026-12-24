@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { HelpButton } from '../ui/Help';
 import { useApp } from '../App';
-import { EO_2LOOK, F2L, OLL, PLL, CASE_BY_ID, PLL_NOTES, type AlgCase, type AlgSet } from '../cube/algs';
+import { EO_2LOOK, F2L, OLL, PLL, CASE_BY_ID, type AlgCase, type AlgSet } from '../cube/algs';
 import { CaseDiagram } from '../ui/CaseDiagram';
 import { Icon } from '../ui/Icon';
 import { algsFor, type LearnStatus } from '../store';
@@ -92,8 +92,6 @@ export default function Library({ param }: { param: string }) {
           <span>
             Arrows show where each piece goes: <span className="legend-dot" style={{ background: '#1d4ed8' }} />corners,
             <span className="legend-dot" style={{ background: '#be123c' }} />edges. A double-headed arrow means the two pieces swap.
-            The letters are just names (U, H, Z, T and others match the arrow shape), and <b>a/b</b> are the two versions
-            of the same idea, usually mirrors or opposite directions. Ruwix writes these as 1 and 2.
           </span>
         </div>
       )}
@@ -104,12 +102,12 @@ export default function Library({ param }: { param: string }) {
           <div className="case-grid">
             {EO_2LOOK.map((c) => (
               <div key={c.id} className="case-card" style={{ cursor: 'default' }}>
-                <div className="name">{c.name}</div>
+                <CaseDiagram c={c} scheme={scheme} />
                 <div className="alg">{c.algs[0]}</div>
               </div>
             ))}
           </div>
-          <div className="group-title"><h2>Corner orientation</h2><span className="faint">step 2 · OLL 21–27</span></div>
+          <div className="group-title"><h2>Corner orientation</h2><span className="faint">step 2</span></div>
         </>
       )}
 
@@ -121,7 +119,6 @@ export default function Library({ param }: { param: string }) {
               <button key={c.id} className="case-card" onClick={() => setOpen(c)}>
                 <StatusChip id={c.id} />
                 <CaseDiagram c={c} scheme={scheme} />
-                <div className="name">{c.set === 'PLL' ? `${c.name} perm` : `${c.set} ${c.name}`}</div>
                 <div className="alg">{algsFor(c, customAlgs)[0]}</div>
               </button>
             ))}
@@ -164,11 +161,7 @@ function CaseDrawer({ c, onClose }: { c: AlgCase; onClose: () => void }) {
     <div className="scrim" onClick={onClose}>
       <aside className="drawer" onClick={(e) => e.stopPropagation()}>
         <div className="row" style={{ justifyContent: 'space-between' }}>
-          <div>
-            <div className="faint" style={{ fontWeight: 800, fontSize: 13 }}>{c.set} · {c.group}</div>
-            <h1>{c.set === 'PLL' ? `${c.name} perm` : `${c.set} ${c.name}`}</h1>
-            {c.set === 'PLL' && PLL_NOTES[c.name] && <p className="name-note" style={{ margin: '4px 0 0' }}>{PLL_NOTES[c.name]}</p>}
-          </div>
+          <div className="faint" style={{ fontWeight: 800, fontSize: 13 }}>{c.set} · {c.group}</div>
           <button className="btn ghost icon" onClick={onClose} aria-label="Close"><Icon name="x" /></button>
         </div>
         <div style={{ width: 200, margin: '0 auto' }}><CaseDiagram c={c} scheme={scheme} /></div>
@@ -182,7 +175,7 @@ function CaseDrawer({ c, onClose }: { c: AlgCase; onClose: () => void }) {
           {algs.map((a, i) => (
             <div key={a} className="card row" style={{ padding: '12px 14px', justifyContent: 'space-between', flexWrap: 'nowrap', gap: 8 }}>
               <div>
-                <div className="alg" style={{ fontSize: 16 }}>{a}</div>
+                <div className="alg" style={{ fontSize: i === 0 ? 20 : 16, lineHeight: 1.35 }}>{a}</div>
                 <div className="faint" style={{ fontSize: 12, fontWeight: 700, marginTop: 2 }}>
                   {countMoves(parseAlg(a))} moves{i === 0 ? ' · main' : ''}{mine.includes(a) ? ' · yours' : ''}
                 </div>

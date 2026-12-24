@@ -156,7 +156,7 @@ export default function Visualizer({ param }: { param: string }) {
               {(['F2L', 'OLL', 'PLL'] as const).map((set) => (
                 <optgroup key={set} label={set}>
                   {ALL_CASES.filter((c) => c.set === set).sort((a, b) => (set === 'PLL' ? 0 : +a.name - +b.name)).map((c) => (
-                    <option key={c.id} value={c.id}>{set} {c.name} · {c.group}</option>
+                    <option key={c.id} value={c.id}>{algsFor(c, customAlgs)[0]} · {c.group}</option>
                   ))}
                 </optgroup>
               ))}

@@ -191,7 +191,7 @@ label.check { display: inline-flex; align-items: center; gap: 8px; cursor: point
 .moves span.click:hover { background: var(--surface-2); }
 
 /* library */
-.case-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; }
+.case-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
 @media (max-width: 480px) { .case-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; } }
 .case-card {
   position: relative; display: flex; flex-direction: column; gap: 10px;
@@ -201,11 +201,11 @@ label.check { display: inline-flex; align-items: center; gap: 8px; cursor: point
 }
 .case-card:hover { border-color: var(--line); transform: translateY(-1px); }
 .case-card .diagram { max-width: 112px; margin: 2px auto 0; }
-.case-card .name { font-weight: 800; font-size: 15px; }
-.case-card .alg { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
-.case-card .chip { position: absolute; top: 10px; right: 10px; height: 20px; padding: 0 8px; font-size: 11px; }
+.case-card .alg { font-size: 16px; font-weight: 800; color: var(--fg); line-height: 1.4; }
+.case-card .chip { align-self: flex-end; margin: -4px -4px -2px 0; height: 20px; padding: 0 8px; font-size: 11px; }
 .group-title { margin: 26px 0 12px; display: flex; align-items: baseline; gap: 8px; }
 .group-title:first-child { margin-top: 0; }
+section + section > .group-title:first-child { margin-top: 26px; }
 
 /* drawer / modal */
 .scrim { position: fixed; inset: 0; z-index: 50; background: #00000055; display: flex; justify-content: flex-end; animation: fadeIn .2s ease both; }
@@ -342,7 +342,6 @@ label.check { display: inline-flex; align-items: center; gap: 8px; cursor: point
 
 /* PLL arrows draw in after the diagram */
 .pll-arrow { animation: fadeIn .35s ease both; animation-delay: calc(.25s + var(--i, 0) * .1s); }
-.name-note { font-size: 12.5px; color: var(--muted); line-height: 1.4; }
 .callout { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border-radius: var(--radius); background: var(--accent-soft); margin-bottom: 22px; font-size: 14px; line-height: 1.5; }
 .callout svg { flex-shrink: 0; color: var(--accent); margin-top: 2px; }
 .legend-dot { display: inline-block; width: 10px; height: 10px; border-radius: 99px; vertical-align: -1px; margin: 0 4px 0 2px; }
