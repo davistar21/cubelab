@@ -15,6 +15,8 @@ export function caseView(c: AlgCase, auf = '', post = ''): { facelets: string; m
     mask = t.map((home) => STICKERS[home].pos[1] === 1);
   } else if (c.set === 'OLL') {
     mask = [...facelets].map((f) => f !== 'U');
+    // 2-look edge step: only the edges matter, so grey out the corners
+    if (c.id.startsWith('EO-')) mask = mask.map((m, i) => m || STICKERS[i].pos.every((v) => v !== 0));
   } else {
     mask = new Array(54).fill(false);
   }
