@@ -67,7 +67,7 @@ export default function Train({ param }: { param: string }) {
       <div className="page-head">
         <div>
           <div className="row" style={{ gap: 4 }}><h1>Train</h1><HelpButton page="train" /></div>
-          <p>{mode === 'cases' ? 'Timed case drills on your physical cube.' : mode === 'recog' ? 'Name the case as fast as you can. No cube needed.' : 'Plan the optimal cross during inspection.'}</p>
+          <p>{mode === 'cases' ? 'Timed case drills on your physical cube.' : mode === 'recog' ? 'Pick the right algorithm as fast as you can. No cube needed.' : 'Plan the optimal cross during inspection.'}</p>
         </div>
         <div className="seg">
           <button className={mode === 'cases' ? 'on' : ''} onClick={() => go('train/cases')}>Cases</button>
@@ -198,13 +198,12 @@ function CaseTrainer({ initialSet }: { initialSet?: AlgSet }) {
                 <div style={{ width: 96, flexShrink: 0 }}><CaseDiagram c={last.c} scheme={scheme} /></div>
                 <div style={{ minWidth: 0 }}>
                   <div className="faint" style={{ fontSize: 12, fontWeight: 800 }}>LAST CASE · {formatTime(last.time)}</div>
-                  <h2>{last.c.set === 'PLL' ? `${last.c.name} perm` : `${last.c.set} ${last.c.name}`}</h2>
-                  <div className="alg" style={{ marginTop: 4 }}>{algsFor(last.c, customAlgs)[0]}</div>
+                  <div className="alg" style={{ marginTop: 4, fontSize: 18, lineHeight: 1.35 }}>{algsFor(last.c, customAlgs)[0]}</div>
                   <button className="btn ghost sm" style={{ marginTop: 6, marginLeft: -10 }} onClick={() => go(`visualize/${last.c.id}`)}><Icon name="play" />Watch</button>
                 </div>
               </div>
             ) : (
-              <div className="card muted">Solve the case on your cube, and the name and algorithm show up here.</div>
+              <div className="card muted">Solve the case on your cube, and the algorithm shows up here.</div>
             )}
             <div className="panel">
               <div className="row" style={{ justifyContent: 'space-between' }}>
@@ -215,7 +214,7 @@ function CaseTrainer({ initialSet }: { initialSet?: AlgSet }) {
                 {ranked.map(({ c, avg, n }) => (
                   <div key={c.id} className="solve-row" style={{ gridTemplateColumns: '44px 1fr auto' }}>
                     <div style={{ width: 36 }}><CaseDiagram c={c} scheme={scheme} /></div>
-                    <span style={{ fontWeight: 800 }}>{c.set === 'PLL' ? c.name : `${c.set} ${c.name}`}<span className="faint" style={{ fontWeight: 600, fontSize: 12 }}> · {n}×</span></span>
+                    <span className="alg" style={{ fontSize: 14, lineHeight: 1.35 }}>{algsFor(c, customAlgs)[0]}<span className="faint" style={{ fontWeight: 600, fontSize: 12 }}> · {n}×</span></span>
                     <span className="t">{avg == null ? '–' : formatTime(avg)}</span>
                   </div>
                 ))}
@@ -233,12 +232,10 @@ function RecogTrainer() {
   const { status, customAlgs, scheme } = useApp();
   const [set, setSet] = useStored<AlgSet>('recog.set', 'PLL');
   const [pool, setPool] = useStored<Pool>('recog.pool', 'all');
-  const [answerBy, setAnswerBy] = useStored<'name' | 'alg'>('recog.by', 'name');
   const cases = useMemo(() => poolCases(set, pool, status), [set, pool, status]);
   const [q, setQ] = useState<{ c: AlgCase; pre: string; post: string; options: AlgCase[]; t0: number } | null>(null);
   const [picked, setPicked] = useState<string | null>(null);
   const [score, setScore] = useState({ right: 0, total: 0, streak: 0, times: [] as number[] });
-  const by = set === 'F2L' ? 'alg' : answerBy;
 
   const newQ = useCallback((avoid?: string) => {
     if (cases.length < 2) { setQ(null); return; }
@@ -274,8 +271,6 @@ function RecogTrainer() {
     return () => removeEventListener('keydown', k);
   }, [q, answer]);
 
-  const label = (c: AlgCase) => (by === 'alg' ? algsFor(c, customAlgs)[0] : c.set === 'PLL' ? `${c.name} perm` : `${c.set} ${c.name}`);
-
   return (
     <>
       <PoolPicker set={set} setSet={setSet} pool={pool} setPool={setPool} count={cases.length} />
@@ -287,20 +282,14 @@ function RecogTrainer() {
             <div key={q.c.id + q.pre + q.post + q.t0} className="enter" style={{ width: 'min(260px, 70vw)' }}><CaseDiagram c={q.c} scheme={scheme} auf={q.pre} post={q.post} stickersOnly /></div>
           </div>
           <div className="stack">
-            {set !== 'F2L' && (
-              <div className="seg" style={{ alignSelf: 'flex-start' }}>
-                <button className={answerBy === 'name' ? 'on' : ''} onClick={() => setAnswerBy('name')}>Answer by name</button>
-                <button className={answerBy === 'alg' ? 'on' : ''} onClick={() => setAnswerBy('alg')}>by algorithm</button>
-              </div>
-            )}
-            <div className="choices" style={by === 'alg' ? { gridTemplateColumns: '1fr' } : undefined}>
+            <div className="choices" style={{ gridTemplateColumns: '1fr' }}>
               {q.options.map((o, i) => (
                 <button key={o.id}
                   className={`choice ${picked && o.id === q.c.id ? 'right' : ''} ${picked === o.id && o.id !== q.c.id ? 'wrong' : ''}`}
-                  style={by === 'alg' ? { height: 'auto', minHeight: 52, padding: '10px 14px', fontSize: 15, textAlign: 'left' } : undefined}
+                  style={{ height: 'auto', minHeight: 52, padding: '10px 14px', textAlign: 'left' }}
                   onClick={() => answer(o.id)}>
                   <span className="faint hide-mobile" style={{ marginRight: 10, fontSize: 13 }}>{i + 1}</span>
-                  <span className={by === 'alg' ? 'alg' : ''}>{label(o)}</span>
+                  <span className="alg">{algsFor(o, customAlgs)[0]}</span>
                 </button>
               ))}
             </div>
@@ -309,7 +298,6 @@ function RecogTrainer() {
               <div className="stat"><div className="k">Streak</div><div className="v">{score.streak}</div></div>
               <div className="stat"><div className="k">Avg recog</div><div className="v">{score.times.length ? formatTime(meanOf(score.times)) : '–'}</div></div>
             </div>
-            {picked && picked !== q.c.id && <div className="card"><b>{q.c.set === 'PLL' ? `${q.c.name} perm` : `${q.c.set} ${q.c.name}`}</b> · <span className="alg">{algsFor(q.c, customAlgs)[0]}</span></div>}
           </div>
         </div>
       )}

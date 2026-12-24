@@ -43,8 +43,8 @@ export const HELP: Record<HelpPage, { title: string; intro: string; steps: React
     title: 'Train',
     intro: 'Three drills that target what actually makes you faster: recognition, case execution and cross planning.',
     steps: [
-      <><b>Cases:</b> do the scramble on your real cube (from solved, in your hold), then hold <K>Space</K>, release, solve the case, and press any key. The case name and algorithm appear after. Slow cases come up more often.</>,
-      <><b>Recognition:</b> a case appears and you pick its name (or algorithm) as fast as you can. No cube needed. Keys <K>1</K>–<K>4</K> answer.</>,
+      <><b>Cases:</b> do the scramble on your real cube (from solved, in your hold), then hold <K>Space</K>, release, solve the case, and press any key. The algorithm appears after. Slow cases come up more often.</>,
+      <><b>Recognition:</b> a case appears and you pick its algorithm as fast as you can. No cube needed. Keys <K>1</K>–<K>4</K> answer.</>,
       <><b>Cross:</b> 15 seconds to plan the cross for a scramble, then reveal the optimal solution and compare. Turn on <b>All colours</b> to practise colour neutrality.</>,
       <>Choose the pool at the top: <b>Learning</b>, <b>Learned</b>, <b>All</b>, or <b>2-look</b>.</>,
     ],

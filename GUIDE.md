@@ -22,7 +22,7 @@ This is the main thing.
 
 ### 2. Recognition (Train → Recognition)
 
-No cube needed, so it works on your phone. A case picture appears and you tap its name as fast as you can. This trains how fast you read the cube.
+No cube needed, so it works on your phone. A case picture appears and you tap its algorithm as fast as you can. This trains how fast you read the cube.
 
 ### 3. Cross (Train → Cross)
 

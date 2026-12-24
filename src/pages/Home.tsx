@@ -8,7 +8,7 @@ import { F2L, OLL, PLL } from '../cube/algs';
 const TOOLS: { path: string; icon: IconName; title: string; what: string; how: string }[] = [
   { path: 'library', icon: 'book', title: 'Algorithms', what: 'All 41 F2L, 57 OLL and 21 PLL cases.', how: 'Mark the ones you are learning. Everything else uses this.' },
   { path: 'train/cases', icon: 'target', title: 'Case trainer', what: 'Timed drills of single cases on your real cube.', how: 'Do the scramble, solve the case, see how fast you were.' },
-  { path: 'train/recog', icon: 'eye', title: 'Recognition', what: 'Name the case from a picture, against the clock.', how: 'No cube needed. Great on your phone.' },
+  { path: 'train/recog', icon: 'eye', title: 'Recognition', what: 'Pick the algorithm from a picture, against the clock.', how: 'No cube needed. Great on your phone.' },
   { path: 'train/cross', icon: 'cube', title: 'Cross trainer', what: 'Plan the cross in 15 seconds, then see the optimal one.', how: 'Better crosses make for better F2L lookahead.' },
   { path: 'timer', icon: 'timer', title: 'Timer', what: 'Full solves with inspection, splits and averages.', how: 'Turn on splits to see which phase is slowest.' },
   { path: 'visualize', icon: 'play', title: 'Visualizer', what: 'Any algorithm, move by move.', how: 'Loop it slowly to learn a new algorithm.' },
