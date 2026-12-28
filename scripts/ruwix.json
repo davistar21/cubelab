@@ -1,0 +1,484 @@
+{
+"f2l": [
+[
+1,
+"R U R'"
+],
+[
+17,
+"F' U' F"
+],
+[
+19,
+"U' F' U F"
+],
+[
+18,
+"U R U' R'"
+],
+[
+38,
+"U R U' R' U' F' U F"
+],
+[
+39,
+"U' F' U F U R U' R'"
+],
+[
+40,
+"F' U F U' F' U F"
+],
+[
+42,
+"R U R' U' R U R'"
+],
+[
+41,
+"R U' R' U R U' R'"
+],
+[
+43,
+"F' U' F U F' U' F"
+],
+[
+12,
+"R U R' U' R U R' U' R U R'"
+],
+[
+48,
+"R U' R' d R' U R"
+],
+[
+44,
+"U F' U F U F' U2 F"
+],
+[
+46,
+"U F' U' F d' F U F'"
+],
+[
+45,
+"U' R U' R' U' R U2 R'"
+],
+[
+47,
+"U' R U R' d R' U' R"
+],
+[
+26,
+"R U' R' U d R' U' R"
+],
+[
+27,
+"F' U F U' d' F U F'"
+],
+[
+28,
+"U F' U2 F U F' U2 F"
+],
+[
+29,
+"U' R U2 R' U' R U2 R'"
+],
+[
+30,
+"U F' U' F U F' U2 F"
+],
+[
+31,
+"U' R U R' U' R U2 R'"
+],
+[
+20,
+"U' R U' R' U R U R'"
+],
+[
+21,
+"U F' U F U' F' U' F"
+],
+[
+22,
+"U' R U R' U R U R'"
+],
+[
+23,
+"U F' U' F U' F' U' F"
+],
+[
+24,
+"U F' U2 F U' R U R'"
+],
+[
+25,
+"U' R U2 R' U F' U' F"
+],
+[
+13,
+"R U R' U' U' R U R' U' R U R'"
+],
+[
+14,
+"y' R' U' R U U R' U' R U R' U' R"
+],
+[
+36,
+"U2 R U R' U R U' R'"
+],
+[
+37,
+"U2 F' U' F U' F' U F"
+],
+[
+34,
+"U R U2 R' U R U' R'"
+],
+[
+35,
+"U' F' U2 F U' F' U F"
+],
+[
+32,
+"R U2 R' U' R U R'"
+],
+[
+33,
+"F' U2 F U F' U' F"
+],
+[
+51,
+"R U' R' d R' U2 R U R' U2 R"
+],
+[
+49,
+"R U' R' U R U2 R' U R U' R'"
+],
+[
+50,
+"R U' R' U' R U R' U' R U2 R'"
+],
+[
+15,
+"R U R' U' R U' R' U d R' U' R"
+],
+[
+16,
+"R U' R' d R' U' R U' R' U' R"
+]
+],
+"oll": [
+[
+16,
+"R U B' l U l2 x' U' R' F R F'"
+],
+[
+17,
+"R' F R F' U2 R' F R y' R2 U2 R"
+],
+[
+18,
+"y L' R2 B R' B L U2 L' B M'"
+],
+[
+19,
+"R' U2 x R' U R U' y R' U' R' U R' F"
+],
+[
+22,
+"R U R' U R' F R F' U2 R' F R F'"
+],
+[
+23,
+"M' U2 M U2 M' U M U2 M' U2 M"
+],
+[
+20,
+"R' U2 F R U R' U' y' R2 U2 x' R U"
+],
+[
+21,
+"F R U R' U y' R' U2 R' F R F'"
+],
+[
+45,
+"R' U' y L' U L' y' L F L' F R"
+],
+[
+44,
+"R U' y R2 D R' U2 R D' R2 d R'"
+],
+[
+46,
+"F U R U' R' U R U' R' F'"
+],
+[
+47,
+"L' B' L U' R' U R U' R' U R L' B L"
+],
+[
+11,
+"L U' R' U L' U R U R' U R"
+],
+[
+12,
+"R U R' U R U' R' U R U2 R'"
+],
+[
+10,
+"L' U R U' L U R'"
+],
+[
+9,
+"R' U2 R U R' U R"
+],
+[
+13,
+"R' F' L F R F' L' F"
+],
+[
+15,
+"R2 D R' U2 R D' R' U2 R'"
+],
+[
+14,
+"R' F' L' F R F' L F"
+],
+[
+8,
+"y M' U' M U2 M' U' M"
+],
+[
+7,
+"L' R U R' U' L R' F R F'"
+],
+[
+30,
+"L F R' F R F2 L'"
+],
+[
+41,
+"F R' F' R U R U' R'"
+],
+[
+35,
+"R' U' R y' x' R U' R' F R U R'"
+],
+[
+38,
+"U' R U2 R' U' R U' R2 y' R' U' R U B"
+],
+[
+24,
+"F R U R' U' R U R' U' F'"
+],
+[
+29,
+"L F' L' F U2 L2 y' L F L' F"
+],
+[
+39,
+"U' R' U2 R U R' U R2 y R U R' U' F'"
+],
+[
+43,
+"r U2 R' U' R U' r'"
+],
+[
+40,
+"R' U2 l R U' R' U l' U2 R"
+],
+[
+25,
+"F' L' U' L U L' U' L U F"
+],
+[
+27,
+"R' F R' F' R2 U2 x' U' R U R'"
+],
+[
+28,
+"R' F R F' U2 R2 y R' F' R F'"
+],
+[
+36,
+"R U R' y R' F R U' R' F' R"
+],
+[
+31,
+"L' B' L U' R' U R L' B L"
+],
+[
+32,
+"U2 r R2 U' R U' R' U2 R U' M"
+],
+[
+34,
+"x' U' R U' R2 F x R U R' U' R B2"
+],
+[
+26,
+"L U' y' R' U2 R' U R U' R U2 R d' L'"
+],
+[
+33,
+"U2 l' L2 U L' U L U2 L' U M"
+],
+[
+37,
+"R2 U R' B' R U' R2 U l U l'"
+],
+[
+42,
+"r' U2 R U R' U r"
+],
+[
+5,
+"R U x' R U' R' U x U' R'"
+],
+[
+6,
+"R U R' U' x D' R' U R E'"
+],
+[
+1,
+"R' F R U R' F' R y L U' L'"
+],
+[
+2,
+"L F' L' U' L F L' y' R' U R"
+],
+[
+4,
+"L' B' L R' U' R U L' B L"
+],
+[
+3,
+"R B R' L U L' U' R B' R'"
+],
+[
+50,
+"F U R U' R' F'"
+],
+[
+49,
+"R' d' L d R U' R' F' R"
+],
+[
+48,
+"L d R' d' L' U L F L'"
+],
+[
+51,
+"F' U' L' U L F"
+],
+[
+52,
+"F R U R' U' F'"
+],
+[
+53,
+"R U R' U' R' F R F'"
+],
+[
+54,
+"L U L' U L U' L' U' y2 R' F R F'"
+],
+[
+55,
+"R' U' R U' R' U R U y F R' F' R"
+],
+[
+56,
+"R' F R U R' U' y L' d R"
+],
+[
+57,
+"L F' L' U' L U y' R d' L'"
+]
+],
+"pll": [
+[
+1,
+"x R' U R' D2 R U' R' D2 R2"
+],
+[
+2,
+"x' R U' R D2 R' U R D2 R2"
+],
+[
+7,
+"R2 U R U R' U' R' U' R' U R'"
+],
+[
+6,
+"R U' R U R U R U' R' U' R2"
+],
+[
+5,
+"M2 U M2 U2 M2 U M2"
+],
+[
+10,
+"R U R' U' R' F R2 U' R' U' R U R' F'"
+],
+[
+8,
+"R' U L' U2 R U' R' U2 R L U'"
+],
+[
+9,
+"R U R' F' R U R' U' R' F R2 U' R' U'"
+],
+[
+12,
+"L U2 L' U2 L F' L' U' L U L F L2 U"
+],
+[
+11,
+"R' U2 R U2 R' F R U R' U' R' F' R2 U'"
+],
+[
+18,
+"R' U R' d' R' F' R2 U' R' U R' F R F"
+],
+[
+15,
+"R2 u R' U R' U' R u' R2 y' R' U R"
+],
+[
+16,
+"R' U' R y R2 u R' U R U' R u' R2"
+],
+[
+14,
+"R2 u' R U' R U R' u R2 y R U' R'"
+],
+[
+17,
+"R U R' y' R2 u' R U' R' U R' u R2"
+],
+[
+13,
+"R' U2 R' d' R' F' R2 U' R' U R' F R U' F"
+],
+[
+4,
+"M2 U M2 U M' U2 M2 U2 M' U2"
+],
+[
+21,
+"F R U' R' U' R U R' F' R U R' U' R' F R F'"
+],
+[
+19,
+"L U' R U2 L' U R' L U' R U2 L' U R' U"
+],
+[
+20,
+"R' U L' U2 R U' L R' U L' U2 R U' L U'"
+],
+[
+3,
+"x' R U' R' D R U R' u2 R' U R D R' U' R"
+]
+]
+}
