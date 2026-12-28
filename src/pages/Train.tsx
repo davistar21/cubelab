@@ -5,7 +5,7 @@ import { F2L, OLL, PLL, type AlgCase, type AlgSet } from '../cube/algs';
 import { CaseDiagram, NetView } from '../ui/CaseDiagram';
 import { Icon } from '../ui/Icon';
 import { algsFor, useStored, type CaseStat, type LearnStatus } from '../store';
-import { SOLVED, applyAlg, invertAlg, normalizeOrientation, parseAlg, type Face } from '../cube/engine';
+import { SOLVED, applyAlg, caseSetup, normalizeOrientation, parseAlg, type Face } from '../cube/engine';
 import { onSolverReady, randomStateScramble, scrambleFor, solverReady } from '../cube/solver';
 import { solveCross } from '../cube/cross';
 import { formatTime, meanOf } from '../ui/format';
@@ -48,11 +48,11 @@ function weightedPick(cases: AlgCase[], stats: Record<string, CaseStat>, avoid?:
 
 /** A full cube state containing this case, with a random last layer where it doesn't matter. */
 function caseState(c: AlgCase): string {
-  const inv = invertAlg(c.algs[0]);
+  const inv = caseSetup(c.algs[0]);
   let seq: string;
   if (c.set === 'PLL') seq = `${pick(AUF)} ${inv} ${pick(AUF)}`;
-  else if (c.set === 'OLL') seq = `${invertAlg(pick(PLL).algs[0])} ${pick(AUF)} ${inv} ${pick(AUF)}`;
-  else seq = `${invertAlg(pick(PLL).algs[0])} ${pick(AUF)} ${invertAlg(pick(OLL).algs[0])} ${pick(AUF)} ${inv}`;
+  else if (c.set === 'OLL') seq = `${caseSetup(pick(PLL).algs[0])} ${pick(AUF)} ${inv} ${pick(AUF)}`;
+  else seq = `${caseSetup(pick(PLL).algs[0])} ${pick(AUF)} ${caseSetup(pick(OLL).algs[0])} ${pick(AUF)} ${inv}`;
   return normalizeOrientation(applyAlg(SOLVED, seq));
 }
 
@@ -120,7 +120,7 @@ function CaseTrainer({ initialSet }: { initialSet?: AlgSet }) {
     const c = weightedPick(cases, stats, avoid);
     const id = ++reqId.current;
     setLoading(true);
-    const scramble = await scrambleFor(caseState(c)).catch(() => invertAlg(c.algs[0]));
+    const scramble = await scrambleFor(caseState(c)).catch(() => caseSetup(c.algs[0]));
     if (id !== reqId.current) return;
     setCurrent({ c, scramble });
     setLoading(false);

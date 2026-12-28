@@ -127,8 +127,8 @@ export function parseAlg(alg: string): Move[] {
 
 export function moveToString(m: Move): string {
   const b = m.base;
-  const name = 'urfdlb'.includes(b) ? b.toUpperCase() + 'w' : b;
-  return name + (m.amount === 2 ? '2' : m.amount === -1 ? "'" : '');
+  return b + // wide moves stay lowercase (u, d, r…), like ruwix writes them
+    (m.amount === 2 ? '2' : m.amount === -1 ? "'" : '');
 }
 
 export function algToString(moves: Move[]): string {
@@ -180,6 +180,17 @@ export function normalizeOrientation(state: string): string {
     if (s[4] === 'U' && s[22] === 'F') return s;
   }
   return state;
+}
+
+/**
+ * Moves that set up the case `alg` solves, seen from the hold you START the algorithm in
+ * (white on top, front in front). Algorithms with d/u/x/y can end with the cube turned, so
+ * the inverse has to begin from that turned hold; otherwise the case comes out rotated.
+ */
+export function caseSetup(alg: string): string {
+  const end = applyAlg(SOLVED, alg);
+  const turn = ROTATIONS.find((r) => { const s = applyAlg(SOLVED, r); return s[4] === end[4] && s[22] === end[22]; }) ?? '';
+  return `${turn} ${invertAlg(alg)}`;
 }
 
 export function isSolved(state: string): boolean {

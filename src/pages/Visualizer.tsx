@@ -3,7 +3,7 @@ import { HelpButton } from '../ui/Help';
 import Cube3D, { type Cube3DHandle } from '../ui/Cube3D';
 import { Icon } from '../ui/Icon';
 import { useApp } from '../App';
-import { SOLVED, applyAlg, applyMoves, invertMoves, moveToString, parseAlg, countMoves } from '../cube/engine';
+import { SOLVED, applyAlg, caseSetup, applyMoves, invertMoves, moveToString, parseAlg, countMoves } from '../cube/engine';
 import { ALL_CASES, CASE_BY_ID } from '../cube/algs';
 import { algsFor } from '../store';
 import { isTyping } from '../cube/keymap';
@@ -36,8 +36,8 @@ export default function Visualizer({ param }: { param: string }) {
   const moves = useMemo(() => parseAlg(alg), [alg]);
   const start = useMemo(() => {
     const s = applyAlg(SOLVED, setup);
-    return mode === 'case' ? applyMoves(s, invertMoves(moves)) : s;
-  }, [moves, setup, mode]);
+    return mode === 'case' ? applyAlg(s, caseSetup(alg)) : s;
+  }, [alg, setup, mode]);
   const stateAt = useCallback((i: number) => applyMoves(start, moves.slice(0, i)), [start, moves]);
 
   const jump = useCallback((i: number) => {

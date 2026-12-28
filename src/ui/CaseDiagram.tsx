@@ -1,5 +1,5 @@
 import { memo, useMemo } from 'react';
-import { STICKERS, invertAlg, normalizeTracked, trackAlg, trackedToFacelets } from '../cube/engine';
+import { STICKERS, caseSetup, normalizeTracked, trackAlg, trackedToFacelets } from '../cube/engine';
 import type { Scheme } from '../cube/colors';
 import type { AlgCase } from '../cube/algs';
 
@@ -7,7 +7,7 @@ export type DiagramKind = 'oll' | 'pll' | 'f2l';
 
 /** Facelets + mask for a case (setup = inverse of its main algorithm, centres normalised). */
 export function caseView(c: AlgCase, auf = '', post = ''): { facelets: string; mask: boolean[] } {
-  const t = normalizeTracked(trackAlg(`${auf} ${invertAlg(c.algs[0])} ${post}`));
+  const t = normalizeTracked(trackAlg(`${auf} ${caseSetup(c.algs[0])} ${post}`));
   const facelets = trackedToFacelets(t);
   let mask: boolean[];
   if (c.set === 'F2L') {
@@ -46,7 +46,7 @@ function drawScore(moves: Map<number, number>): number {
  * A 2-cycle becomes one double-headed arrow. Positions are U-face sticker indices (0..8).
  */
 export function pllArrows(c: AlgCase): { arrows: Arrow[]; auf: string } {
-  const inv = invertAlg(c.algs[0]);
+  const inv = caseSetup(c.algs[0]);
   let best: { moves: Map<number, number>; auf: string } | null = null;
   for (const auf of ['', 'U', 'U2', "U'"]) {
     // the case drawn with this pre-turn; each piece's arrow points at its home square

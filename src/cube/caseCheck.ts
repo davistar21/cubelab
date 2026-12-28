@@ -1,4 +1,4 @@
-import { SOLVED, STICKERS, applyAlg, invertAlg, isSolved, normalizeOrientation, parseAlg } from './engine.ts';
+import { SOLVED, STICKERS, applyAlg, caseSetup, isSolved, normalizeOrientation, parseAlg } from './engine.ts';
 import type { AlgCase } from './algs.ts';
 
 const isTop = (i: number) => STICKERS[i].pos[1] === 1;
@@ -7,7 +7,7 @@ const isTop = (i: number) => STICKERS[i].pos[1] === 1;
 export function algSolvesCase(c: AlgCase, alg: string): boolean {
   if (!parseAlg(alg).length) return false;
   const AUF = ['', 'U', 'U2', "U'"];
-  const setup = applyAlg(SOLVED, invertAlg(c.algs[0]));
+  const setup = applyAlg(SOLVED, caseSetup(c.algs[0]));
   for (const pre of AUF) {
     const s = normalizeOrientation(applyAlg(setup, `${pre} ${alg}`));
     let f2lOk = true;

@@ -1,6 +1,6 @@
 // Prints the arrow summary for every PLL (same logic as pllArrows in src/ui/CaseDiagram.tsx).
 import { PLL } from '../src/cube/algs.ts';
-import { invertAlg, normalizeTracked, trackAlg } from '../src/cube/engine.ts';
+import { caseSetup, normalizeTracked, trackAlg } from '../src/cube/engine.ts';
 /** Score a permutation drawing: fewer moving pieces first, then avoid 4-cycles (G perms read as 3+3). */
 function drawScore(moves: Map<number, number>): number {
   let longest = 0;
@@ -15,7 +15,7 @@ function drawScore(moves: Map<number, number>): number {
 }
 
 for (const c of PLL) {
-  const inv = invertAlg(c.algs[0]);
+  const inv = caseSetup(c.algs[0]);
   let best: Map<number, number> | null = null, bestAuf = '';
   for (const auf of ['', 'U', 'U2', "U'"]) {
     const t = normalizeTracked(trackAlg(`${auf} ${inv}`));
