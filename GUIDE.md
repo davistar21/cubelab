@@ -32,6 +32,7 @@ You get a scramble and 15 seconds to plan the full cross in your head. Then comp
 
 - Mix up your cube however you like.
 - Tap the time or press Space to start. Solve, then tap anywhere or press any key to stop.
+- Solve went wrong? Press **Discard** (or Esc) while it runs, or right after you stop.
 - Every time is saved, with your best, your overall average, and your average over the last 5, 12 and 100 solves.
 
 ## The other two pages
