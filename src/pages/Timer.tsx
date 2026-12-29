@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { HelpButton } from '../ui/Help';
 import { useStored, type Solve } from '../store';
 import { averageOf, formatTime, meanOf } from '../ui/format';
@@ -7,8 +7,13 @@ import { Icon } from '../ui/Icon';
 
 export default function Timer() {
   const [solves, setSolves] = useStored<Solve[]>('solves', []);
+  const [fresh, setFresh] = useState<number | null>(null); // the solve just finished, which can still be discarded
   const watch = useStopwatch({
-    onDone: (time) => setSolves((p) => [{ id: Date.now(), time, date: Date.now() }, ...p]),
+    onDone: (time) => {
+      const id = Date.now();
+      setSolves((p) => [{ id, time, date: id }, ...p]);
+      setFresh(id);
+    },
   });
   const remove = (id: number) => setSolves((list) => list.filter((s) => s.id !== id));
 
@@ -39,7 +44,8 @@ export default function Timer() {
       </div>
 
       <div className="stack" style={{ gap: 18 }}>
-        <StopwatchPad watch={watch} last={solves[0]?.time ?? null} />
+        <StopwatchPad watch={watch} last={solves[0]?.time ?? null}
+          onDiscardLast={fresh != null && solves[0]?.id === fresh ? () => remove(fresh) : undefined} />
 
         <div className="grid-2">
           <div className="stack">

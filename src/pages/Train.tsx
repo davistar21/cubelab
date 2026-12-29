@@ -143,6 +143,17 @@ function CaseTrainer({ initialSet }: { initialSet?: AlgSet }) {
     },
   });
 
+  const discardLast = () => {
+    if (!last) return;
+    const { c, time } = last;
+    setStats((p) => {
+      const s = p[c.id];
+      if (!s || s.times[0] !== time) return p;
+      return { ...p, [c.id]: { times: s.times.slice(1), seen: Math.max(0, s.seen - 1) } };
+    });
+    setLast(null);
+  };
+
   const ranked = useMemo(() => cases
     .map((c) => ({ c, avg: meanOf((stats[c.id]?.times ?? []).slice(0, 5)), n: stats[c.id]?.seen ?? 0 }))
     .sort((a, b) => (b.avg ?? -1) - (a.avg ?? -1)), [cases, stats]);
@@ -168,7 +179,7 @@ function CaseTrainer({ initialSet }: { initialSet?: AlgSet }) {
               <p className="faint" style={{ textAlign: 'center', fontSize: 13, margin: '8px 0 0' }}>Start from solved. {holdText(scheme)}.</p>
               {peek && current && !loading && <div style={{ width: 120, margin: '12px auto 0' }}><CaseDiagram c={current.c} scheme={scheme} /></div>}
             </div>
-            <StopwatchPad watch={timer} last={last?.time ?? null} />
+            <StopwatchPad watch={timer} last={last?.time ?? null} onDiscardLast={last ? discardLast : undefined} />
           </div>
           <div className="stack">
             {last ? (

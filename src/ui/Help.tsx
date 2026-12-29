@@ -55,9 +55,9 @@ export const HELP: Record<HelpPage, { title: string; intro: string; steps: React
     steps: [
       <>Tap the time or press <K>Space</K>. The clock starts when you let go.</>,
       <>Solve, then tap <b>anywhere</b> or press any key to stop.</>,
-      <>Your time is saved and the averages update. Started by accident? Stop it, then delete that time from the list.</>,
+      <>Something went wrong? Press <b>Discard</b> (or <K>Esc</K>) while it runs and nothing is saved. You can also discard right after stopping.</>,
     ],
-    keys: <><K>Space</K> start · any key to stop</>,
+    keys: <><K>Space</K> start · any key to stop · <K>Esc</K> discard</>,
   },
 };
 
