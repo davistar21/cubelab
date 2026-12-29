@@ -36,8 +36,6 @@ export interface Settings {
   up: 'white' | 'yellow' | 'green' | 'blue' | 'red' | 'orange';
   front: 'white' | 'yellow' | 'green' | 'blue' | 'red' | 'orange';
   speed: number; // ms per quarter turn
-  inspection: boolean;
-  splits: boolean;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -45,17 +43,12 @@ export const DEFAULT_SETTINGS: Settings = {
   up: 'white',
   front: 'red',
   speed: 160,
-  inspection: true,
-  splits: false,
 };
 
 export interface Solve {
   id: number;
-  time: number; // ms, raw
-  penalty: 0 | 2 | -1; // +2 or DNF(-1)
-  scramble: string;
+  time: number; // ms
   date: number;
-  splits?: number[]; // cumulative ms at cross / f2l / oll
 }
 
 export interface CaseStat {

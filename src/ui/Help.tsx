@@ -43,7 +43,7 @@ export const HELP: Record<HelpPage, { title: string; intro: string; steps: React
     title: 'Train',
     intro: 'Three drills that target what actually makes you faster: recognition, case execution and cross planning.',
     steps: [
-      <><b>Cases:</b> do the scramble on your real cube (from solved, in your hold), then hold <K>Space</K>, release, solve the case, and press any key. The algorithm appears after. Slow cases come up more often.</>,
+      <><b>Cases:</b> do the scramble on your real cube (from solved, in your hold), then tap the timer or press <K>Space</K>, solve the case, and tap again to stop. The algorithm appears after. Slow cases come up more often.</>,
       <><b>Recognition:</b> a case appears and you pick its algorithm as fast as you can. No cube needed. Keys <K>1</K>–<K>4</K> answer.</>,
       <><b>Cross:</b> 15 seconds to plan the cross for a scramble, then reveal the optimal solution and compare. Turn on <b>All colours</b> to practise colour neutrality.</>,
       <>Choose the pool at the top: <b>Learning</b>, <b>Learned</b>, <b>All</b>, or <b>2-look</b>.</>,
@@ -51,14 +51,13 @@ export const HELP: Record<HelpPage, { title: string; intro: string; steps: React
   },
   timer: {
     title: 'Timer',
-    intro: 'A WCA-style timer for full solves.',
+    intro: 'A simple stopwatch for full solves. Mix up your cube however you like.',
     steps: [
-      <>Scramble your cube with the scramble shown (in your hold).</>,
-      <>Tap <K>Space</K> to start the 15-second inspection, then hold <K>Space</K> until the time turns green and release to start. On touch screens, press and hold the timer.</>,
-      <>Press any key to stop. Starting late gives +2, and very late gives DNF, just like a competition.</>,
-      <>Turn on <b>Phase splits</b> to tap at the end of the cross, F2L and OLL. You'll see where your time actually goes.</>,
+      <>Tap the time or press <K>Space</K>. The clock starts when you let go.</>,
+      <>Solve, then tap <b>anywhere</b> or press any key to stop.</>,
+      <>Your time is saved and the averages update. Started by accident? Stop it, then delete that time from the list.</>,
     ],
-    keys: <><K>Space</K> inspect / start / stop · <K>Esc</K> cancel</>,
+    keys: <><K>Space</K> start · any key to stop</>,
   },
 };
 

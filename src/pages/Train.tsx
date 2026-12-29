@@ -9,7 +9,7 @@ import { SOLVED, applyAlg, caseSetup, normalizeOrientation, parseAlg, type Face 
 import { onSolverReady, randomStateScramble, scrambleFor, solverReady } from '../cube/solver';
 import { solveCross } from '../cube/cross';
 import { formatTime, meanOf } from '../ui/format';
-import { useHoldTimer } from './Timer';
+import { StopwatchPad, useStopwatch } from '../ui/Stopwatch';
 import { isTyping } from '../cube/keymap';
 import Cube3D, { type Cube3DHandle } from '../ui/Cube3D';
 import { cap, holdText } from '../cube/colors';
@@ -67,7 +67,7 @@ export default function Train({ param }: { param: string }) {
       <div className="page-head">
         <div>
           <div className="row" style={{ gap: 4 }}><h1>Train</h1><HelpButton page="train" /></div>
-          <p>{mode === 'cases' ? 'Timed case drills on your physical cube.' : mode === 'recog' ? 'Pick the right algorithm as fast as you can. No cube needed.' : 'Plan the optimal cross during inspection.'}</p>
+          <p>{mode === 'cases' ? 'Timed case drills on your physical cube.' : mode === 'recog' ? 'Pick the right algorithm as fast as you can. No cube needed.' : 'Plan the cross in your head, then see the shortest way.'}</p>
         </div>
         <div className="seg">
           <button className={mode === 'cases' ? 'on' : ''} onClick={() => go('train/cases')}>Cases</button>
@@ -129,9 +129,7 @@ function CaseTrainer({ initialSet }: { initialSet?: AlgSet }) {
 
   useEffect(() => { setLast(null); next(); }, [set, pool]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  const timer = useHoldTimer({
-    inspection: false,
-    splits: 0,
+  const timer = useStopwatch({
     enabled: !!current && !loading,
     onDone: (ms) => {
       if (!current) return;
@@ -145,20 +143,6 @@ function CaseTrainer({ initialSet }: { initialSet?: AlgSet }) {
     },
   });
 
-  useEffect(() => {
-    const kd = (e: KeyboardEvent) => {
-      if (isTyping(e)) return;
-      if (e.key === ' ') { e.preventDefault(); if (!e.repeat) timer.down(); }
-      else if (timer.phase === 'running') { e.preventDefault(); timer.down(); }
-    };
-    const ku = (e: KeyboardEvent) => { if (e.key === ' ' && !isTyping(e)) { e.preventDefault(); timer.up(); } };
-    addEventListener('keydown', kd);
-    addEventListener('keyup', ku);
-    return () => { removeEventListener('keydown', kd); removeEventListener('keyup', ku); };
-  }, [timer]);
-
-  const running = timer.phase === 'running';
-  const cls = timer.phase === 'holding' ? 'hold' : timer.phase === 'ready' ? 'ready' : '';
   const ranked = useMemo(() => cases
     .map((c) => ({ c, avg: meanOf((stats[c.id]?.times ?? []).slice(0, 5)), n: stats[c.id]?.seen ?? 0 }))
     .sort((a, b) => (b.avg ?? -1) - (a.avg ?? -1)), [cases, stats]);
@@ -175,7 +159,7 @@ function CaseTrainer({ initialSet }: { initialSet?: AlgSet }) {
       ) : (
         <div className="grid-2">
           <div className="stack">
-            <div className="card" style={{ opacity: running ? 0.1 : 1, transition: 'opacity .2s' }}>
+            <div className="card">
               <div className="row" style={{ justifyContent: 'space-between' }}>
                 <h3>Scramble</h3>
                 <label className="check" style={{ fontSize: 13 }}><input type="checkbox" checked={peek} onChange={(e) => setPeek(e.target.checked)} />Show case first</label>
@@ -184,13 +168,7 @@ function CaseTrainer({ initialSet }: { initialSet?: AlgSet }) {
               <p className="faint" style={{ textAlign: 'center', fontSize: 13, margin: '8px 0 0' }}>Start from solved. {holdText(scheme)}.</p>
               {peek && current && !loading && <div style={{ width: 120, margin: '12px auto 0' }}><CaseDiagram c={current.c} scheme={scheme} /></div>}
             </div>
-            <div className="timer-zone"
-              onPointerDown={(e) => { e.preventDefault(); timer.down(); }}
-              onPointerUp={(e) => { e.preventDefault(); timer.up(); }}
-              onContextMenu={(e) => e.preventDefault()}>
-              <div className={`timer-display ${cls}`}>{formatTime(timer.phase === 'idle' && last ? last.time : timer.display, running ? 1 : 2)}</div>
-              <p className="faint" style={{ textAlign: 'center', fontSize: 13, margin: '10px 0 0' }}>Hold Space (or press here), release to start, then any key to stop.</p>
-            </div>
+            <StopwatchPad watch={timer} last={last?.time ?? null} />
           </div>
           <div className="stack">
             {last ? (
