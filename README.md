@@ -17,7 +17,7 @@ New here? Read the [how-to guide](GUIDE.md).
 - **Visualizer**: any algorithm or case, with play/pause/step/scrub/loop. Shown as a case (ends solved) or applied to a solved cube.
 - **Algorithms**: 41 F2L (grouped and ordered like ruwix), 57 OLL, 21 PLL, plus the 2-look subset. One algorithm per case, copied from ruwix.com. Diagrams are generated from the algorithms, in the hold you start from. Mark cases new/learning/learned, and add your own algorithms (each one is checked against the case first).
 - **Train**: case trainer (random-state scramble for your physical cube, weighted toward your slow cases), recognition trainer (multiple choice, pick the algorithm), cross trainer (optimal cross for white or all colours).
-- **Timer**: hold Space or press the screen, 15s WCA inspection with +2/DNF, optional cross/F2L/OLL/PLL splits, ao5/ao12/ao100 and best averages.
+- **Timer**: tap or press Space to start, tap anywhere or press any key to stop. Saves every time, with averages of the last 5, 12 and 100.
 
 ## Your hold
 Open **Settings** (gear icon) to choose which colour is on top and which is in front. The default is white on top and red in front. Every cube, diagram, scramble and cross hint follows it, and the cross is always on the bottom face.

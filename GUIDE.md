@@ -16,8 +16,8 @@ This is the main thing.
 
 1. Pick **PLL** and the **Learning** pool.
 2. Start from a **solved** cube. Hold it white on top, red in front, and do the scramble shown. You now have one of your learning cases.
-3. Hold **Space** (or press and hold the timer on a touch screen), let go, and solve the case.
-4. Press any key to stop. The app shows which case it was and the algorithm, and a new scramble is ready.
+3. Tap the timer or press **Space** to start, and solve the case.
+4. Tap anywhere or press any key to stop. The app shows which case it was and the algorithm, and a new scramble is ready.
 5. Repeat. The app gives you your slowest cases more often. Once a case feels automatic, mark it **Learned** in Algorithms.
 
 ### 2. Recognition (Train → Recognition)
@@ -30,10 +30,9 @@ You get a scramble and 15 seconds to plan the full cross in your head. Then comp
 
 ### 4. Full solves (Timer)
 
-- Turn on **Phase splits**.
-- Scramble with the scramble shown, tap Space to start the 15-second inspection, then hold Space and let go to start.
-- During the solve, tap Space when the cross is done, when F2L is done, and when OLL is done. The fourth tap stops the timer.
-- After a few solves, it shows how long each phase takes on average, so you can see which one to work on.
+- Mix up your cube however you like.
+- Tap the time or press Space to start. Solve, then tap anywhere or press any key to stop.
+- Every time is saved, with your best, your overall average, and your average over the last 5, 12 and 100 solves.
 
 ## The other two pages
 
